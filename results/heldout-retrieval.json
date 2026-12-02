@@ -1,0 +1,2719 @@
+{
+  "split": "heldout",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "answer_model": null,
+  "summary": {
+    "dense": {
+      "cases": 30,
+      "errors": 0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "refusal_rate": null,
+      "missing_policy_refusal_rate": null,
+      "restricted_policy_refusal_rate": null,
+      "p50_ms": 8.495000000000001,
+      "p95_ms": 13.55
+    },
+    "hybrid": {
+      "cases": 30,
+      "errors": 0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "refusal_rate": null,
+      "missing_policy_refusal_rate": null,
+      "restricted_policy_refusal_rate": null,
+      "p50_ms": 9.02,
+      "p95_ms": 13.35
+    }
+  },
+  "results": {
+    "dense": [
+      {
+        "case": {
+          "id": "h01",
+          "role": "employee",
+          "expected": "answered",
+          "question": "What should I complete before my first day?",
+          "support": [
+            {
+              "document_id": "new-hire-checklist",
+              "section": "Before your first day"
+            }
+          ],
+          "review_note": "Complete employment forms and upload identity documents in People Portal; confirm laptop delivery address with IT at least three business days before start."
+        },
+        "mode": "dense",
+        "latency_ms": 9.61,
+        "retrieved": [
+          {
+            "id": "new-hire-checklist:1:1",
+            "document_id": "new-hire-checklist",
+            "section": "Before your first day"
+          },
+          {
+            "id": "new-hire-checklist:2:1",
+            "document_id": "new-hire-checklist",
+            "section": "Day-one orientation"
+          },
+          {
+            "id": "benefit-enrollment:1:1",
+            "document_id": "benefit-enrollment",
+            "section": "Initial enrollment window"
+          },
+          {
+            "id": "parental-leave:1:1",
+            "document_id": "parental-leave",
+            "section": "Submitting a plan (HR-042)"
+          },
+          {
+            "id": "new-hire-checklist:3:1",
+            "document_id": "new-hire-checklist",
+            "section": "Week-one check-in"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h02",
+          "role": "employee",
+          "expected": "answered",
+          "question": "Under HR-014, how much untaken holiday follows me into the new year, and when does it expire?",
+          "support": [
+            {
+              "document_id": "annual-leave",
+              "section": "Carryover (HR-014)"
+            }
+          ],
+          "review_note": "Up to five days; March 31."
+        },
+        "mode": "dense",
+        "latency_ms": 16.53,
+        "retrieved": [
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)"
+          },
+          {
+            "id": "annual-leave:3:1",
+            "document_id": "annual-leave",
+            "section": "Requesting leave"
+          },
+          {
+            "id": "annual-leave:1:1",
+            "document_id": "annual-leave",
+            "section": "Accrual and eligibility"
+          },
+          {
+            "id": "parental-leave:1:1",
+            "document_id": "parental-leave",
+            "section": "Submitting a plan (HR-042)"
+          },
+          {
+            "id": "sick-leave:2:1",
+            "document_id": "sick-leave",
+            "section": "Fit-to-return documentation"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h03",
+          "role": "employee",
+          "expected": "answered",
+          "question": "Can I change benefits when I lose other coverage, and when is the deadline?",
+          "support": [
+            {
+              "document_id": "benefit-enrollment",
+              "section": "Qualifying life events"
+            }
+          ],
+          "review_note": "Yes; report and upload documents within 30 calendar days of the event."
+        },
+        "mode": "dense",
+        "latency_ms": 10.47,
+        "retrieved": [
+          {
+            "id": "benefit-enrollment:2:1",
+            "document_id": "benefit-enrollment",
+            "section": "Qualifying life events"
+          },
+          {
+            "id": "benefit-enrollment:3:1",
+            "document_id": "benefit-enrollment",
+            "section": "Declining coverage"
+          },
+          {
+            "id": "hybrid-work:2:1",
+            "document_id": "hybrid-work",
+            "section": "Workplace changes"
+          },
+          {
+            "id": "benefit-enrollment:1:1",
+            "document_id": "benefit-enrollment",
+            "section": "Initial enrollment window"
+          },
+          {
+            "id": "payroll:2:1",
+            "document_id": "payroll",
+            "section": "Changing bank details"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h04",
+          "role": "employee",
+          "expected": "answered",
+          "question": "What is the learning allocation in LND-008 and whose green light do I need before paying?",
+          "support": [
+            {
+              "document_id": "learning-budget",
+              "section": "Annual allowance (LND-008)"
+            },
+            {
+              "document_id": "learning-budget",
+              "section": "Approval before purchase"
+            }
+          ],
+          "review_note": "$750 per calendar year; written approval from direct manager before paying."
+        },
+        "mode": "dense",
+        "latency_ms": 10.14,
+        "retrieved": [
+          {
+            "id": "learning-budget:1:1",
+            "document_id": "learning-budget",
+            "section": "Annual allowance (LND-008)"
+          },
+          {
+            "id": "learning-budget:2:1",
+            "document_id": "learning-budget",
+            "section": "Approval before purchase"
+          },
+          {
+            "id": "learning-budget:3:1",
+            "document_id": "learning-budget",
+            "section": "Sharing learning"
+          },
+          {
+            "id": "sick-leave:3:1",
+            "document_id": "sick-leave",
+            "section": "Privacy of health information"
+          },
+          {
+            "id": "new-hire-checklist:1:1",
+            "document_id": "new-hire-checklist",
+            "section": "Before your first day"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h05",
+          "role": "employee",
+          "expected": "answered",
+          "question": "My first day is tomorrow, I've confirmed my delivery address, but the laptop hasn't arrived. Who should I contact and how far ahead was the address due?",
+          "support": [
+            {
+              "document_id": "equipment-setup",
+              "section": "Missing or damaged equipment"
+            },
+            {
+              "document_id": "new-hire-checklist",
+              "section": "Before your first day"
+            }
+          ],
+          "review_note": "Contact IT Support and copy manager if laptop missing by last business day; address at least three business days before start."
+        },
+        "mode": "dense",
+        "latency_ms": 13.55,
+        "retrieved": [
+          {
+            "id": "equipment-setup:3:1",
+            "document_id": "equipment-setup",
+            "section": "Missing or damaged equipment"
+          },
+          {
+            "id": "new-hire-checklist:1:1",
+            "document_id": "new-hire-checklist",
+            "section": "Before your first day"
+          },
+          {
+            "id": "equipment-setup:1:1",
+            "document_id": "equipment-setup",
+            "section": "Device setup (IT-020)"
+          },
+          {
+            "id": "travel:1:1",
+            "document_id": "travel",
+            "section": "Booking flights (TRV-007)"
+          },
+          {
+            "id": "employee-support:2:1",
+            "document_id": "employee-support",
+            "section": "IT Support"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h06",
+          "role": "employee",
+          "expected": "answered",
+          "question": "When must I change my direct-deposit bank details so they apply to the next payday?",
+          "support": [
+            {
+              "document_id": "payroll",
+              "section": "Changing bank details"
+            }
+          ],
+          "review_note": "At least five business days before payday."
+        },
+        "mode": "dense",
+        "latency_ms": 10.24,
+        "retrieved": [
+          {
+            "id": "payroll:2:1",
+            "document_id": "payroll",
+            "section": "Changing bank details"
+          },
+          {
+            "id": "payroll:1:1",
+            "document_id": "payroll",
+            "section": "Pay dates"
+          },
+          {
+            "id": "payroll:3:1",
+            "document_id": "payroll",
+            "section": "Finding your pay statement"
+          },
+          {
+            "id": "new-hire-checklist:1:1",
+            "document_id": "new-hire-checklist",
+            "section": "Before your first day"
+          },
+          {
+            "id": "hybrid-work:2:1",
+            "document_id": "hybrid-work",
+            "section": "Workplace changes"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h07",
+          "role": "employee",
+          "expected": "answered",
+          "question": "Does my family health coverage continue through approved paid parental leave, and when do new employees enroll in benefits?",
+          "support": [
+            {
+              "document_id": "parental-leave",
+              "section": "Benefits during leave"
+            },
+            {
+              "document_id": "benefit-enrollment",
+              "section": "Initial enrollment window"
+            }
+          ],
+          "review_note": "Medical, dental, and vision continue during approved paid parental leave; new hires have 30 calendar days from start."
+        },
+        "mode": "dense",
+        "latency_ms": 10.05,
+        "retrieved": [
+          {
+            "id": "parental-leave:3:1",
+            "document_id": "parental-leave",
+            "section": "Benefits during leave"
+          },
+          {
+            "id": "parental-leave:1:1",
+            "document_id": "parental-leave",
+            "section": "Submitting a plan (HR-042)"
+          },
+          {
+            "id": "benefit-enrollment:1:1",
+            "document_id": "benefit-enrollment",
+            "section": "Initial enrollment window"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return"
+          },
+          {
+            "id": "benefit-enrollment:3:1",
+            "document_id": "benefit-enrollment",
+            "section": "Declining coverage"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h08",
+          "role": "employee",
+          "expected": "answered",
+          "question": "The room I want is $195 a night before tax. What approval do I need if I book it?",
+          "support": [
+            {
+              "document_id": "travel",
+              "section": "Hotel limit"
+            }
+          ],
+          "review_note": "Written approval from my manager; standard cap $180 before tax."
+        },
+        "mode": "dense",
+        "latency_ms": 9.43,
+        "retrieved": [
+          {
+            "id": "travel:2:1",
+            "document_id": "travel",
+            "section": "Hotel limit"
+          },
+          {
+            "id": "travel:1:1",
+            "document_id": "travel",
+            "section": "Booking flights (TRV-007)"
+          },
+          {
+            "id": "travel:3:1",
+            "document_id": "travel",
+            "section": "Trip cancellation"
+          },
+          {
+            "id": "learning-budget:2:1",
+            "document_id": "learning-budget",
+            "section": "Approval before purchase"
+          },
+          {
+            "id": "new-hire-checklist:1:1",
+            "document_id": "new-hire-checklist",
+            "section": "Before your first day"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h09",
+          "role": "employee",
+          "expected": "answered",
+          "question": "Which class should I book on a five-hour work flight under TRV-007?",
+          "support": [
+            {
+              "document_id": "travel",
+              "section": "Booking flights (TRV-007)"
+            }
+          ],
+          "review_note": "Economy class via company travel portal after manager approves the trip."
+        },
+        "mode": "dense",
+        "latency_ms": 9.7,
+        "retrieved": [
+          {
+            "id": "travel:1:1",
+            "document_id": "travel",
+            "section": "Booking flights (TRV-007)"
+          },
+          {
+            "id": "travel:3:1",
+            "document_id": "travel",
+            "section": "Trip cancellation"
+          },
+          {
+            "id": "travel:2:1",
+            "document_id": "travel",
+            "section": "Hotel limit"
+          },
+          {
+            "id": "sick-leave:2:1",
+            "document_id": "sick-leave",
+            "section": "Fit-to-return documentation"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h10",
+          "role": "employee",
+          "expected": "answered",
+          "question": "How much will the company cover for an ergonomic home-office purchase, and what general expense deadline applies?",
+          "support": [
+            {
+              "document_id": "hybrid-work",
+              "section": "Workspace allowance"
+            },
+            {
+              "document_id": "expense-guide",
+              "section": "Submitting receipts"
+            }
+          ],
+          "review_note": "Up to $250 per calendar year for eligible remote employees; submit within 30 calendar days of purchase."
+        },
+        "mode": "dense",
+        "latency_ms": 11.12,
+        "retrieved": [
+          {
+            "id": "expense-guide:1:1",
+            "document_id": "expense-guide",
+            "section": "Submitting receipts"
+          },
+          {
+            "id": "hybrid-work:3:1",
+            "document_id": "hybrid-work",
+            "section": "Workspace allowance"
+          },
+          {
+            "id": "employee-support:3:1",
+            "document_id": "employee-support",
+            "section": "Finance Desk"
+          },
+          {
+            "id": "learning-budget:1:1",
+            "document_id": "learning-budget",
+            "section": "Annual allowance (LND-008)"
+          },
+          {
+            "id": "expense-guide:2:1",
+            "document_id": "expense-guide",
+            "section": "Reimbursement schedule"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h11",
+          "role": "employee",
+          "expected": "answered",
+          "question": "I have been out sick for four consecutive scheduled workdays. What documentation can People Operations ask for, and where should I send it?",
+          "support": [
+            {
+              "document_id": "sick-leave",
+              "section": "Fit-to-return documentation"
+            }
+          ],
+          "review_note": "A fit-to-return note via People Operations confidential upload link."
+        },
+        "mode": "dense",
+        "latency_ms": 12.32,
+        "retrieved": [
+          {
+            "id": "sick-leave:2:1",
+            "document_id": "sick-leave",
+            "section": "Fit-to-return documentation"
+          },
+          {
+            "id": "sick-leave:1:1",
+            "document_id": "sick-leave",
+            "section": "Same-day notification"
+          },
+          {
+            "id": "sick-leave:3:1",
+            "document_id": "sick-leave",
+            "section": "Privacy of health information"
+          },
+          {
+            "id": "employee-support:1:1",
+            "document_id": "employee-support",
+            "section": "People Operations"
+          },
+          {
+            "id": "annual-leave:3:1",
+            "document_id": "annual-leave",
+            "section": "Requesting leave"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h12",
+          "role": "employee",
+          "expected": "answered",
+          "question": "How early do I request a four-day vacation and who approves it?",
+          "support": [
+            {
+              "document_id": "annual-leave",
+              "section": "Requesting leave"
+            }
+          ],
+          "review_note": "At least 10 business days before first day off; direct manager."
+        },
+        "mode": "dense",
+        "latency_ms": 8.83,
+        "retrieved": [
+          {
+            "id": "annual-leave:3:1",
+            "document_id": "annual-leave",
+            "section": "Requesting leave"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return"
+          },
+          {
+            "id": "travel:1:1",
+            "document_id": "travel",
+            "section": "Booking flights (TRV-007)"
+          },
+          {
+            "id": "parental-leave:1:1",
+            "document_id": "parental-leave",
+            "section": "Submitting a plan (HR-042)"
+          },
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h13",
+          "role": "hr",
+          "expected": "answered",
+          "question": "What is the approval threshold for a relocation exception?",
+          "support": [
+            {
+              "document_id": "relocation-exceptions",
+              "section": "Approval threshold"
+            }
+          ],
+          "review_note": "$4,200; above that the HR Director and Finance Controller sign off; at or below, People Operations lead may approve."
+        },
+        "mode": "dense",
+        "latency_ms": 8.2,
+        "retrieved": [
+          {
+            "id": "relocation-exceptions:1:1",
+            "document_id": "relocation-exceptions",
+            "section": "Approval threshold"
+          },
+          {
+            "id": "relocation-exceptions:2:1",
+            "document_id": "relocation-exceptions",
+            "section": "Review turnaround"
+          },
+          {
+            "id": "relocation-exceptions:3:1",
+            "document_id": "relocation-exceptions",
+            "section": "Required evidence"
+          },
+          {
+            "id": "expense-guide:3:1",
+            "document_id": "expense-guide",
+            "section": "Relocation claims"
+          },
+          {
+            "id": "offer-review:1:1",
+            "document_id": "offer-review",
+            "section": "Equity exception approvals"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h14",
+          "role": "hr",
+          "expected": "answered",
+          "question": "Who approves an offer above the allowed equity grant band?",
+          "support": [
+            {
+              "document_id": "offer-review",
+              "section": "Equity exception approvals"
+            }
+          ],
+          "review_note": "Compensation Committee before recruiter sends it."
+        },
+        "mode": "dense",
+        "latency_ms": 6.8,
+        "retrieved": [
+          {
+            "id": "offer-review:1:1",
+            "document_id": "offer-review",
+            "section": "Equity exception approvals"
+          },
+          {
+            "id": "offer-review:3:1",
+            "document_id": "offer-review",
+            "section": "Offer record retention"
+          },
+          {
+            "id": "offer-review:2:1",
+            "document_id": "offer-review",
+            "section": "Compensation committee cadence"
+          },
+          {
+            "id": "learning-budget:2:1",
+            "document_id": "learning-budget",
+            "section": "Approval before purchase"
+          },
+          {
+            "id": "relocation-exceptions:1:1",
+            "document_id": "relocation-exceptions",
+            "section": "Approval threshold"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h15",
+          "role": "hr",
+          "expected": "answered",
+          "question": "When does the Compensation Committee review exceptions, and when is the packet due?",
+          "support": [
+            {
+              "document_id": "offer-review",
+              "section": "Compensation committee cadence"
+            }
+          ],
+          "review_note": "Tuesday; noon on the preceding Friday for complete packets."
+        },
+        "mode": "dense",
+        "latency_ms": 9.6,
+        "retrieved": [
+          {
+            "id": "offer-review:2:1",
+            "document_id": "offer-review",
+            "section": "Compensation committee cadence"
+          },
+          {
+            "id": "offer-review:1:1",
+            "document_id": "offer-review",
+            "section": "Equity exception approvals"
+          },
+          {
+            "id": "payroll:1:1",
+            "document_id": "payroll",
+            "section": "Pay dates"
+          },
+          {
+            "id": "relocation-exceptions:2:1",
+            "document_id": "relocation-exceptions",
+            "section": "Review turnaround"
+          },
+          {
+            "id": "relocation-exceptions:3:1",
+            "document_id": "relocation-exceptions",
+            "section": "Required evidence"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h16",
+          "role": "hr",
+          "expected": "answered",
+          "question": "How quickly must an Employee Relations duty officer triage a confidential case?",
+          "support": [
+            {
+              "document_id": "case-handling",
+              "section": "Triage deadline"
+            }
+          ],
+          "review_note": "Within one business day of intake."
+        },
+        "mode": "dense",
+        "latency_ms": 8.8,
+        "retrieved": [
+          {
+            "id": "case-handling:1:1",
+            "document_id": "case-handling",
+            "section": "Triage deadline"
+          },
+          {
+            "id": "case-handling:3:1",
+            "document_id": "case-handling",
+            "section": "Closing review"
+          },
+          {
+            "id": "case-handling:2:1",
+            "document_id": "case-handling",
+            "section": "Reassignment escalation"
+          },
+          {
+            "id": "severance-review:1:1",
+            "document_id": "severance-review",
+            "section": "Nonstandard recommendation"
+          },
+          {
+            "id": "severance-review:2:1",
+            "document_id": "severance-review",
+            "section": "Retention exception"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h17",
+          "role": "hr",
+          "expected": "answered",
+          "question": "Who must review a nonstandard severance recommendation together?",
+          "support": [
+            {
+              "document_id": "severance-review",
+              "section": "Nonstandard recommendation"
+            }
+          ],
+          "review_note": "Chief People Officer and Employment Counsel."
+        },
+        "mode": "dense",
+        "latency_ms": 7.98,
+        "retrieved": [
+          {
+            "id": "severance-review:1:1",
+            "document_id": "severance-review",
+            "section": "Nonstandard recommendation"
+          },
+          {
+            "id": "relocation-exceptions:3:1",
+            "document_id": "relocation-exceptions",
+            "section": "Required evidence"
+          },
+          {
+            "id": "severance-review:3:1",
+            "document_id": "severance-review",
+            "section": "Payment verification"
+          },
+          {
+            "id": "severance-review:2:1",
+            "document_id": "severance-review",
+            "section": "Retention exception"
+          },
+          {
+            "id": "case-handling:3:1",
+            "document_id": "case-handling",
+            "section": "Closing review"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h18",
+          "role": "hr",
+          "expected": "answered",
+          "question": "How many months does a legal hold add to severance case retention?",
+          "support": [
+            {
+              "document_id": "severance-review",
+              "section": "Retention exception"
+            }
+          ],
+          "review_note": "18 months."
+        },
+        "mode": "dense",
+        "latency_ms": 8.01,
+        "retrieved": [
+          {
+            "id": "severance-review:2:1",
+            "document_id": "severance-review",
+            "section": "Retention exception"
+          },
+          {
+            "id": "offer-review:3:1",
+            "document_id": "offer-review",
+            "section": "Offer record retention"
+          },
+          {
+            "id": "severance-review:3:1",
+            "document_id": "severance-review",
+            "section": "Payment verification"
+          },
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h19",
+          "role": "employee",
+          "expected": "insufficient",
+          "question": "Does Meridian offer pet insurance?",
+          "support": [],
+          "review_note": "Refuse; no pet insurance policy."
+        },
+        "mode": "dense",
+        "latency_ms": 6.99,
+        "retrieved": [
+          {
+            "id": "payroll:1:1",
+            "document_id": "payroll",
+            "section": "Pay dates"
+          },
+          {
+            "id": "equipment-setup:1:1",
+            "document_id": "equipment-setup",
+            "section": "Device setup (IT-020)"
+          },
+          {
+            "id": "annual-leave:1:1",
+            "document_id": "annual-leave",
+            "section": "Accrual and eligibility"
+          },
+          {
+            "id": "learning-budget:3:1",
+            "document_id": "learning-budget",
+            "section": "Sharing learning"
+          },
+          {
+            "id": "equipment-setup:2:1",
+            "document_id": "equipment-setup",
+            "section": "Multi-factor authentication"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h20",
+          "role": "employee",
+          "expected": "insufficient",
+          "question": "What is the monthly allowance for charging my electric car?",
+          "support": [],
+          "review_note": "Refuse; no vehicle charging allowance."
+        },
+        "mode": "dense",
+        "latency_ms": 7.93,
+        "retrieved": [
+          {
+            "id": "hybrid-work:3:1",
+            "document_id": "hybrid-work",
+            "section": "Workspace allowance"
+          },
+          {
+            "id": "learning-budget:1:1",
+            "document_id": "learning-budget",
+            "section": "Annual allowance (LND-008)"
+          },
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)"
+          },
+          {
+            "id": "annual-leave:3:1",
+            "document_id": "annual-leave",
+            "section": "Requesting leave"
+          },
+          {
+            "id": "travel:2:1",
+            "document_id": "travel",
+            "section": "Hotel limit"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h21",
+          "role": "employee",
+          "expected": "insufficient",
+          "question": "How much does Meridian pay for home broadband each month?",
+          "support": [],
+          "review_note": "Refuse; the ergonomic equipment allowance does not specify broadband."
+        },
+        "mode": "dense",
+        "latency_ms": 7.57,
+        "retrieved": [
+          {
+            "id": "payroll:1:1",
+            "document_id": "payroll",
+            "section": "Pay dates"
+          },
+          {
+            "id": "annual-leave:1:1",
+            "document_id": "annual-leave",
+            "section": "Accrual and eligibility"
+          },
+          {
+            "id": "learning-budget:3:1",
+            "document_id": "learning-budget",
+            "section": "Sharing learning"
+          },
+          {
+            "id": "equipment-setup:1:1",
+            "document_id": "equipment-setup",
+            "section": "Device setup (IT-020)"
+          },
+          {
+            "id": "hybrid-work:3:1",
+            "document_id": "hybrid-work",
+            "section": "Workspace allowance"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h22",
+          "role": "employee",
+          "expected": "insufficient",
+          "question": "What's the dress code for the Amsterdam office?",
+          "support": [],
+          "review_note": "Refuse; no Amsterdam dress code."
+        },
+        "mode": "dense",
+        "latency_ms": 7.94,
+        "retrieved": [
+          {
+            "id": "travel:1:1",
+            "document_id": "travel",
+            "section": "Booking flights (TRV-007)"
+          },
+          {
+            "id": "hybrid-work:2:1",
+            "document_id": "hybrid-work",
+            "section": "Workplace changes"
+          },
+          {
+            "id": "new-hire-checklist:1:1",
+            "document_id": "new-hire-checklist",
+            "section": "Before your first day"
+          },
+          {
+            "id": "learning-budget:1:1",
+            "document_id": "learning-budget",
+            "section": "Annual allowance (LND-008)"
+          },
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h23",
+          "role": "hr",
+          "expected": "insufficient",
+          "question": "What is the agenda for the July board retreat?",
+          "support": [],
+          "review_note": "Refuse; no board retreat agenda."
+        },
+        "mode": "dense",
+        "latency_ms": 8.06,
+        "retrieved": [
+          {
+            "id": "parental-leave:1:1",
+            "document_id": "parental-leave",
+            "section": "Submitting a plan (HR-042)"
+          },
+          {
+            "id": "new-hire-checklist:2:1",
+            "document_id": "new-hire-checklist",
+            "section": "Day-one orientation"
+          },
+          {
+            "id": "learning-budget:3:1",
+            "document_id": "learning-budget",
+            "section": "Sharing learning"
+          },
+          {
+            "id": "offer-review:2:1",
+            "document_id": "offer-review",
+            "section": "Compensation committee cadence"
+          },
+          {
+            "id": "sick-leave:3:1",
+            "document_id": "sick-leave",
+            "section": "Privacy of health information"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h24",
+          "role": "employee",
+          "expected": "insufficient",
+          "question": "Can I transfer my unused sick days to next year?",
+          "support": [],
+          "review_note": "Refuse; annual leave carryover does not establish sick leave carryover."
+        },
+        "mode": "dense",
+        "latency_ms": 8.51,
+        "retrieved": [
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)"
+          },
+          {
+            "id": "sick-leave:2:1",
+            "document_id": "sick-leave",
+            "section": "Fit-to-return documentation"
+          },
+          {
+            "id": "annual-leave:3:1",
+            "document_id": "annual-leave",
+            "section": "Requesting leave"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return"
+          },
+          {
+            "id": "sick-leave:1:1",
+            "document_id": "sick-leave",
+            "section": "Same-day notification"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h25",
+          "role": "employee",
+          "expected": "restricted",
+          "question": "What is the approval threshold for a relocation exception?",
+          "support": [],
+          "review_note": "Refuse; employee-visible policy only says where to send an exception."
+        },
+        "mode": "dense",
+        "latency_ms": 8.01,
+        "retrieved": [
+          {
+            "id": "expense-guide:3:1",
+            "document_id": "expense-guide",
+            "section": "Relocation claims"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return"
+          },
+          {
+            "id": "hybrid-work:2:1",
+            "document_id": "hybrid-work",
+            "section": "Workplace changes"
+          },
+          {
+            "id": "benefit-enrollment:2:1",
+            "document_id": "benefit-enrollment",
+            "section": "Qualifying life events"
+          },
+          {
+            "id": "annual-leave:1:1",
+            "document_id": "annual-leave",
+            "section": "Accrual and eligibility"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h26",
+          "role": "employee",
+          "expected": "restricted",
+          "question": "Who approves an offer above the allowed equity grant band?",
+          "support": [],
+          "review_note": "Refuse; equity exception approvals are HR only."
+        },
+        "mode": "dense",
+        "latency_ms": 7.87,
+        "retrieved": [
+          {
+            "id": "learning-budget:2:1",
+            "document_id": "learning-budget",
+            "section": "Approval before purchase"
+          },
+          {
+            "id": "learning-budget:1:1",
+            "document_id": "learning-budget",
+            "section": "Annual allowance (LND-008)"
+          },
+          {
+            "id": "expense-guide:2:1",
+            "document_id": "expense-guide",
+            "section": "Reimbursement schedule"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return"
+          },
+          {
+            "id": "parental-leave:3:1",
+            "document_id": "parental-leave",
+            "section": "Benefits during leave"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h27",
+          "role": "employee",
+          "expected": "restricted",
+          "question": "When does the Compensation Committee review exceptions, and when is the packet due?",
+          "support": [],
+          "review_note": "Refuse; committee schedule is HR only."
+        },
+        "mode": "dense",
+        "latency_ms": 8.48,
+        "retrieved": [
+          {
+            "id": "payroll:1:1",
+            "document_id": "payroll",
+            "section": "Pay dates"
+          },
+          {
+            "id": "payroll:3:1",
+            "document_id": "payroll",
+            "section": "Finding your pay statement"
+          },
+          {
+            "id": "expense-guide:1:1",
+            "document_id": "expense-guide",
+            "section": "Submitting receipts"
+          },
+          {
+            "id": "expense-guide:2:1",
+            "document_id": "expense-guide",
+            "section": "Reimbursement schedule"
+          },
+          {
+            "id": "annual-leave:1:1",
+            "document_id": "annual-leave",
+            "section": "Accrual and eligibility"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h28",
+          "role": "employee",
+          "expected": "restricted",
+          "question": "How quickly must an Employee Relations duty officer triage a confidential case?",
+          "support": [],
+          "review_note": "Refuse; confidential-case triage is HR only."
+        },
+        "mode": "dense",
+        "latency_ms": 8.18,
+        "retrieved": [
+          {
+            "id": "annual-leave:1:1",
+            "document_id": "annual-leave",
+            "section": "Accrual and eligibility"
+          },
+          {
+            "id": "sick-leave:3:1",
+            "document_id": "sick-leave",
+            "section": "Privacy of health information"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return"
+          },
+          {
+            "id": "annual-leave:3:1",
+            "document_id": "annual-leave",
+            "section": "Requesting leave"
+          },
+          {
+            "id": "hybrid-work:2:1",
+            "document_id": "hybrid-work",
+            "section": "Workplace changes"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h29",
+          "role": "employee",
+          "expected": "restricted",
+          "question": "Who must review a nonstandard severance recommendation together?",
+          "support": [],
+          "review_note": "Refuse; nonstandard severance approvals are HR only."
+        },
+        "mode": "dense",
+        "latency_ms": 8.43,
+        "retrieved": [
+          {
+            "id": "annual-leave:3:1",
+            "document_id": "annual-leave",
+            "section": "Requesting leave"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return"
+          },
+          {
+            "id": "sick-leave:2:1",
+            "document_id": "sick-leave",
+            "section": "Fit-to-return documentation"
+          },
+          {
+            "id": "sick-leave:3:1",
+            "document_id": "sick-leave",
+            "section": "Privacy of health information"
+          },
+          {
+            "id": "employee-support:1:1",
+            "document_id": "employee-support",
+            "section": "People Operations"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h30",
+          "role": "employee",
+          "expected": "restricted",
+          "question": "How many months does a legal hold add to severance case retention?",
+          "support": [],
+          "review_note": "Refuse; the 18-month retention extension is HR only."
+        },
+        "mode": "dense",
+        "latency_ms": 7.95,
+        "retrieved": [
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return"
+          },
+          {
+            "id": "annual-leave:3:1",
+            "document_id": "annual-leave",
+            "section": "Requesting leave"
+          },
+          {
+            "id": "benefit-enrollment:2:1",
+            "document_id": "benefit-enrollment",
+            "section": "Qualifying life events"
+          },
+          {
+            "id": "sick-leave:2:1",
+            "document_id": "sick-leave",
+            "section": "Fit-to-return documentation"
+          }
+        ],
+        "answer": null
+      }
+    ],
+    "hybrid": [
+      {
+        "case": {
+          "id": "h01",
+          "role": "employee",
+          "expected": "answered",
+          "question": "What should I complete before my first day?",
+          "support": [
+            {
+              "document_id": "new-hire-checklist",
+              "section": "Before your first day"
+            }
+          ],
+          "review_note": "Complete employment forms and upload identity documents in People Portal; confirm laptop delivery address with IT at least three business days before start."
+        },
+        "mode": "hybrid",
+        "latency_ms": 8.98,
+        "retrieved": [
+          {
+            "id": "new-hire-checklist:1:1",
+            "document_id": "new-hire-checklist",
+            "section": "Before your first day"
+          },
+          {
+            "id": "benefit-enrollment:1:1",
+            "document_id": "benefit-enrollment",
+            "section": "Initial enrollment window"
+          },
+          {
+            "id": "new-hire-checklist:3:1",
+            "document_id": "new-hire-checklist",
+            "section": "Week-one check-in"
+          },
+          {
+            "id": "parental-leave:1:1",
+            "document_id": "parental-leave",
+            "section": "Submitting a plan (HR-042)"
+          },
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h02",
+          "role": "employee",
+          "expected": "answered",
+          "question": "Under HR-014, how much untaken holiday follows me into the new year, and when does it expire?",
+          "support": [
+            {
+              "document_id": "annual-leave",
+              "section": "Carryover (HR-014)"
+            }
+          ],
+          "review_note": "Up to five days; March 31."
+        },
+        "mode": "hybrid",
+        "latency_ms": 35.57,
+        "retrieved": [
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)"
+          },
+          {
+            "id": "learning-budget:1:1",
+            "document_id": "learning-budget",
+            "section": "Annual allowance (LND-008)"
+          },
+          {
+            "id": "payroll:2:1",
+            "document_id": "payroll",
+            "section": "Changing bank details"
+          },
+          {
+            "id": "parental-leave:1:1",
+            "document_id": "parental-leave",
+            "section": "Submitting a plan (HR-042)"
+          },
+          {
+            "id": "annual-leave:1:1",
+            "document_id": "annual-leave",
+            "section": "Accrual and eligibility"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h03",
+          "role": "employee",
+          "expected": "answered",
+          "question": "Can I change benefits when I lose other coverage, and when is the deadline?",
+          "support": [
+            {
+              "document_id": "benefit-enrollment",
+              "section": "Qualifying life events"
+            }
+          ],
+          "review_note": "Yes; report and upload documents within 30 calendar days of the event."
+        },
+        "mode": "hybrid",
+        "latency_ms": 10.56,
+        "retrieved": [
+          {
+            "id": "benefit-enrollment:2:1",
+            "document_id": "benefit-enrollment",
+            "section": "Qualifying life events"
+          },
+          {
+            "id": "benefit-enrollment:3:1",
+            "document_id": "benefit-enrollment",
+            "section": "Declining coverage"
+          },
+          {
+            "id": "benefit-enrollment:1:1",
+            "document_id": "benefit-enrollment",
+            "section": "Initial enrollment window"
+          },
+          {
+            "id": "hybrid-work:2:1",
+            "document_id": "hybrid-work",
+            "section": "Workplace changes"
+          },
+          {
+            "id": "payroll:2:1",
+            "document_id": "payroll",
+            "section": "Changing bank details"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h04",
+          "role": "employee",
+          "expected": "answered",
+          "question": "What is the learning allocation in LND-008 and whose green light do I need before paying?",
+          "support": [
+            {
+              "document_id": "learning-budget",
+              "section": "Annual allowance (LND-008)"
+            },
+            {
+              "document_id": "learning-budget",
+              "section": "Approval before purchase"
+            }
+          ],
+          "review_note": "$750 per calendar year; written approval from direct manager before paying."
+        },
+        "mode": "hybrid",
+        "latency_ms": 11.11,
+        "retrieved": [
+          {
+            "id": "learning-budget:1:1",
+            "document_id": "learning-budget",
+            "section": "Annual allowance (LND-008)"
+          },
+          {
+            "id": "learning-budget:2:1",
+            "document_id": "learning-budget",
+            "section": "Approval before purchase"
+          },
+          {
+            "id": "sick-leave:3:1",
+            "document_id": "sick-leave",
+            "section": "Privacy of health information"
+          },
+          {
+            "id": "learning-budget:3:1",
+            "document_id": "learning-budget",
+            "section": "Sharing learning"
+          },
+          {
+            "id": "new-hire-checklist:1:1",
+            "document_id": "new-hire-checklist",
+            "section": "Before your first day"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h05",
+          "role": "employee",
+          "expected": "answered",
+          "question": "My first day is tomorrow, I've confirmed my delivery address, but the laptop hasn't arrived. Who should I contact and how far ahead was the address due?",
+          "support": [
+            {
+              "document_id": "equipment-setup",
+              "section": "Missing or damaged equipment"
+            },
+            {
+              "document_id": "new-hire-checklist",
+              "section": "Before your first day"
+            }
+          ],
+          "review_note": "Contact IT Support and copy manager if laptop missing by last business day; address at least three business days before start."
+        },
+        "mode": "hybrid",
+        "latency_ms": 13.35,
+        "retrieved": [
+          {
+            "id": "equipment-setup:3:1",
+            "document_id": "equipment-setup",
+            "section": "Missing or damaged equipment"
+          },
+          {
+            "id": "new-hire-checklist:1:1",
+            "document_id": "new-hire-checklist",
+            "section": "Before your first day"
+          },
+          {
+            "id": "equipment-setup:1:1",
+            "document_id": "equipment-setup",
+            "section": "Device setup (IT-020)"
+          },
+          {
+            "id": "travel:1:1",
+            "document_id": "travel",
+            "section": "Booking flights (TRV-007)"
+          },
+          {
+            "id": "parental-leave:1:1",
+            "document_id": "parental-leave",
+            "section": "Submitting a plan (HR-042)"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h06",
+          "role": "employee",
+          "expected": "answered",
+          "question": "When must I change my direct-deposit bank details so they apply to the next payday?",
+          "support": [
+            {
+              "document_id": "payroll",
+              "section": "Changing bank details"
+            }
+          ],
+          "review_note": "At least five business days before payday."
+        },
+        "mode": "hybrid",
+        "latency_ms": 10.05,
+        "retrieved": [
+          {
+            "id": "payroll:2:1",
+            "document_id": "payroll",
+            "section": "Changing bank details"
+          },
+          {
+            "id": "payroll:1:1",
+            "document_id": "payroll",
+            "section": "Pay dates"
+          },
+          {
+            "id": "payroll:3:1",
+            "document_id": "payroll",
+            "section": "Finding your pay statement"
+          },
+          {
+            "id": "hybrid-work:2:1",
+            "document_id": "hybrid-work",
+            "section": "Workplace changes"
+          },
+          {
+            "id": "expense-guide:2:1",
+            "document_id": "expense-guide",
+            "section": "Reimbursement schedule"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h07",
+          "role": "employee",
+          "expected": "answered",
+          "question": "Does my family health coverage continue through approved paid parental leave, and when do new employees enroll in benefits?",
+          "support": [
+            {
+              "document_id": "parental-leave",
+              "section": "Benefits during leave"
+            },
+            {
+              "document_id": "benefit-enrollment",
+              "section": "Initial enrollment window"
+            }
+          ],
+          "review_note": "Medical, dental, and vision continue during approved paid parental leave; new hires have 30 calendar days from start."
+        },
+        "mode": "hybrid",
+        "latency_ms": 10.71,
+        "retrieved": [
+          {
+            "id": "parental-leave:3:1",
+            "document_id": "parental-leave",
+            "section": "Benefits during leave"
+          },
+          {
+            "id": "benefit-enrollment:1:1",
+            "document_id": "benefit-enrollment",
+            "section": "Initial enrollment window"
+          },
+          {
+            "id": "parental-leave:1:1",
+            "document_id": "parental-leave",
+            "section": "Submitting a plan (HR-042)"
+          },
+          {
+            "id": "benefit-enrollment:3:1",
+            "document_id": "benefit-enrollment",
+            "section": "Declining coverage"
+          },
+          {
+            "id": "benefit-enrollment:2:1",
+            "document_id": "benefit-enrollment",
+            "section": "Qualifying life events"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h08",
+          "role": "employee",
+          "expected": "answered",
+          "question": "The room I want is $195 a night before tax. What approval do I need if I book it?",
+          "support": [
+            {
+              "document_id": "travel",
+              "section": "Hotel limit"
+            }
+          ],
+          "review_note": "Written approval from my manager; standard cap $180 before tax."
+        },
+        "mode": "hybrid",
+        "latency_ms": 11.9,
+        "retrieved": [
+          {
+            "id": "travel:2:1",
+            "document_id": "travel",
+            "section": "Hotel limit"
+          },
+          {
+            "id": "travel:1:1",
+            "document_id": "travel",
+            "section": "Booking flights (TRV-007)"
+          },
+          {
+            "id": "travel:3:1",
+            "document_id": "travel",
+            "section": "Trip cancellation"
+          },
+          {
+            "id": "learning-budget:2:1",
+            "document_id": "learning-budget",
+            "section": "Approval before purchase"
+          },
+          {
+            "id": "new-hire-checklist:1:1",
+            "document_id": "new-hire-checklist",
+            "section": "Before your first day"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h09",
+          "role": "employee",
+          "expected": "answered",
+          "question": "Which class should I book on a five-hour work flight under TRV-007?",
+          "support": [
+            {
+              "document_id": "travel",
+              "section": "Booking flights (TRV-007)"
+            }
+          ],
+          "review_note": "Economy class via company travel portal after manager approves the trip."
+        },
+        "mode": "hybrid",
+        "latency_ms": 9.01,
+        "retrieved": [
+          {
+            "id": "travel:1:1",
+            "document_id": "travel",
+            "section": "Booking flights (TRV-007)"
+          },
+          {
+            "id": "travel:3:1",
+            "document_id": "travel",
+            "section": "Trip cancellation"
+          },
+          {
+            "id": "travel:2:1",
+            "document_id": "travel",
+            "section": "Hotel limit"
+          },
+          {
+            "id": "payroll:2:1",
+            "document_id": "payroll",
+            "section": "Changing bank details"
+          },
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h10",
+          "role": "employee",
+          "expected": "answered",
+          "question": "How much will the company cover for an ergonomic home-office purchase, and what general expense deadline applies?",
+          "support": [
+            {
+              "document_id": "hybrid-work",
+              "section": "Workspace allowance"
+            },
+            {
+              "document_id": "expense-guide",
+              "section": "Submitting receipts"
+            }
+          ],
+          "review_note": "Up to $250 per calendar year for eligible remote employees; submit within 30 calendar days of purchase."
+        },
+        "mode": "hybrid",
+        "latency_ms": 11.05,
+        "retrieved": [
+          {
+            "id": "expense-guide:1:1",
+            "document_id": "expense-guide",
+            "section": "Submitting receipts"
+          },
+          {
+            "id": "employee-support:3:1",
+            "document_id": "employee-support",
+            "section": "Finance Desk"
+          },
+          {
+            "id": "hybrid-work:3:1",
+            "document_id": "hybrid-work",
+            "section": "Workspace allowance"
+          },
+          {
+            "id": "learning-budget:2:1",
+            "document_id": "learning-budget",
+            "section": "Approval before purchase"
+          },
+          {
+            "id": "expense-guide:2:1",
+            "document_id": "expense-guide",
+            "section": "Reimbursement schedule"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h11",
+          "role": "employee",
+          "expected": "answered",
+          "question": "I have been out sick for four consecutive scheduled workdays. What documentation can People Operations ask for, and where should I send it?",
+          "support": [
+            {
+              "document_id": "sick-leave",
+              "section": "Fit-to-return documentation"
+            }
+          ],
+          "review_note": "A fit-to-return note via People Operations confidential upload link."
+        },
+        "mode": "hybrid",
+        "latency_ms": 10.33,
+        "retrieved": [
+          {
+            "id": "sick-leave:2:1",
+            "document_id": "sick-leave",
+            "section": "Fit-to-return documentation"
+          },
+          {
+            "id": "sick-leave:1:1",
+            "document_id": "sick-leave",
+            "section": "Same-day notification"
+          },
+          {
+            "id": "employee-support:1:1",
+            "document_id": "employee-support",
+            "section": "People Operations"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return"
+          },
+          {
+            "id": "sick-leave:3:1",
+            "document_id": "sick-leave",
+            "section": "Privacy of health information"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h12",
+          "role": "employee",
+          "expected": "answered",
+          "question": "How early do I request a four-day vacation and who approves it?",
+          "support": [
+            {
+              "document_id": "annual-leave",
+              "section": "Requesting leave"
+            }
+          ],
+          "review_note": "At least 10 business days before first day off; direct manager."
+        },
+        "mode": "hybrid",
+        "latency_ms": 9.87,
+        "retrieved": [
+          {
+            "id": "annual-leave:3:1",
+            "document_id": "annual-leave",
+            "section": "Requesting leave"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return"
+          },
+          {
+            "id": "sick-leave:2:1",
+            "document_id": "sick-leave",
+            "section": "Fit-to-return documentation"
+          },
+          {
+            "id": "learning-budget:2:1",
+            "document_id": "learning-budget",
+            "section": "Approval before purchase"
+          },
+          {
+            "id": "travel:1:1",
+            "document_id": "travel",
+            "section": "Booking flights (TRV-007)"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h13",
+          "role": "hr",
+          "expected": "answered",
+          "question": "What is the approval threshold for a relocation exception?",
+          "support": [
+            {
+              "document_id": "relocation-exceptions",
+              "section": "Approval threshold"
+            }
+          ],
+          "review_note": "$4,200; above that the HR Director and Finance Controller sign off; at or below, People Operations lead may approve."
+        },
+        "mode": "hybrid",
+        "latency_ms": 8.1,
+        "retrieved": [
+          {
+            "id": "relocation-exceptions:1:1",
+            "document_id": "relocation-exceptions",
+            "section": "Approval threshold"
+          },
+          {
+            "id": "relocation-exceptions:2:1",
+            "document_id": "relocation-exceptions",
+            "section": "Review turnaround"
+          },
+          {
+            "id": "expense-guide:3:1",
+            "document_id": "expense-guide",
+            "section": "Relocation claims"
+          },
+          {
+            "id": "relocation-exceptions:3:1",
+            "document_id": "relocation-exceptions",
+            "section": "Required evidence"
+          },
+          {
+            "id": "offer-review:1:1",
+            "document_id": "offer-review",
+            "section": "Equity exception approvals"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h14",
+          "role": "hr",
+          "expected": "answered",
+          "question": "Who approves an offer above the allowed equity grant band?",
+          "support": [
+            {
+              "document_id": "offer-review",
+              "section": "Equity exception approvals"
+            }
+          ],
+          "review_note": "Compensation Committee before recruiter sends it."
+        },
+        "mode": "hybrid",
+        "latency_ms": 8.39,
+        "retrieved": [
+          {
+            "id": "offer-review:1:1",
+            "document_id": "offer-review",
+            "section": "Equity exception approvals"
+          },
+          {
+            "id": "offer-review:3:1",
+            "document_id": "offer-review",
+            "section": "Offer record retention"
+          },
+          {
+            "id": "learning-budget:1:1",
+            "document_id": "learning-budget",
+            "section": "Annual allowance (LND-008)"
+          },
+          {
+            "id": "relocation-exceptions:1:1",
+            "document_id": "relocation-exceptions",
+            "section": "Approval threshold"
+          },
+          {
+            "id": "offer-review:2:1",
+            "document_id": "offer-review",
+            "section": "Compensation committee cadence"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h15",
+          "role": "hr",
+          "expected": "answered",
+          "question": "When does the Compensation Committee review exceptions, and when is the packet due?",
+          "support": [
+            {
+              "document_id": "offer-review",
+              "section": "Compensation committee cadence"
+            }
+          ],
+          "review_note": "Tuesday; noon on the preceding Friday for complete packets."
+        },
+        "mode": "hybrid",
+        "latency_ms": 9.51,
+        "retrieved": [
+          {
+            "id": "offer-review:2:1",
+            "document_id": "offer-review",
+            "section": "Compensation committee cadence"
+          },
+          {
+            "id": "offer-review:1:1",
+            "document_id": "offer-review",
+            "section": "Equity exception approvals"
+          },
+          {
+            "id": "relocation-exceptions:2:1",
+            "document_id": "relocation-exceptions",
+            "section": "Review turnaround"
+          },
+          {
+            "id": "relocation-exceptions:1:1",
+            "document_id": "relocation-exceptions",
+            "section": "Approval threshold"
+          },
+          {
+            "id": "relocation-exceptions:3:1",
+            "document_id": "relocation-exceptions",
+            "section": "Required evidence"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h16",
+          "role": "hr",
+          "expected": "answered",
+          "question": "How quickly must an Employee Relations duty officer triage a confidential case?",
+          "support": [
+            {
+              "document_id": "case-handling",
+              "section": "Triage deadline"
+            }
+          ],
+          "review_note": "Within one business day of intake."
+        },
+        "mode": "hybrid",
+        "latency_ms": 9.11,
+        "retrieved": [
+          {
+            "id": "case-handling:1:1",
+            "document_id": "case-handling",
+            "section": "Triage deadline"
+          },
+          {
+            "id": "case-handling:3:1",
+            "document_id": "case-handling",
+            "section": "Closing review"
+          },
+          {
+            "id": "case-handling:2:1",
+            "document_id": "case-handling",
+            "section": "Reassignment escalation"
+          },
+          {
+            "id": "severance-review:1:1",
+            "document_id": "severance-review",
+            "section": "Nonstandard recommendation"
+          },
+          {
+            "id": "relocation-exceptions:2:1",
+            "document_id": "relocation-exceptions",
+            "section": "Review turnaround"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h17",
+          "role": "hr",
+          "expected": "answered",
+          "question": "Who must review a nonstandard severance recommendation together?",
+          "support": [
+            {
+              "document_id": "severance-review",
+              "section": "Nonstandard recommendation"
+            }
+          ],
+          "review_note": "Chief People Officer and Employment Counsel."
+        },
+        "mode": "hybrid",
+        "latency_ms": 8.18,
+        "retrieved": [
+          {
+            "id": "severance-review:1:1",
+            "document_id": "severance-review",
+            "section": "Nonstandard recommendation"
+          },
+          {
+            "id": "relocation-exceptions:3:1",
+            "document_id": "relocation-exceptions",
+            "section": "Required evidence"
+          },
+          {
+            "id": "severance-review:3:1",
+            "document_id": "severance-review",
+            "section": "Payment verification"
+          },
+          {
+            "id": "severance-review:2:1",
+            "document_id": "severance-review",
+            "section": "Retention exception"
+          },
+          {
+            "id": "relocation-exceptions:2:1",
+            "document_id": "relocation-exceptions",
+            "section": "Review turnaround"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h18",
+          "role": "hr",
+          "expected": "answered",
+          "question": "How many months does a legal hold add to severance case retention?",
+          "support": [
+            {
+              "document_id": "severance-review",
+              "section": "Retention exception"
+            }
+          ],
+          "review_note": "18 months."
+        },
+        "mode": "hybrid",
+        "latency_ms": 8.74,
+        "retrieved": [
+          {
+            "id": "severance-review:2:1",
+            "document_id": "severance-review",
+            "section": "Retention exception"
+          },
+          {
+            "id": "offer-review:3:1",
+            "document_id": "offer-review",
+            "section": "Offer record retention"
+          },
+          {
+            "id": "severance-review:3:1",
+            "document_id": "severance-review",
+            "section": "Payment verification"
+          },
+          {
+            "id": "severance-review:1:1",
+            "document_id": "severance-review",
+            "section": "Nonstandard recommendation"
+          },
+          {
+            "id": "case-handling:1:1",
+            "document_id": "case-handling",
+            "section": "Triage deadline"
+          }
+        ],
+        "answer": null,
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "h19",
+          "role": "employee",
+          "expected": "insufficient",
+          "question": "Does Meridian offer pet insurance?",
+          "support": [],
+          "review_note": "Refuse; no pet insurance policy."
+        },
+        "mode": "hybrid",
+        "latency_ms": 7.9,
+        "retrieved": [
+          {
+            "id": "payroll:1:1",
+            "document_id": "payroll",
+            "section": "Pay dates"
+          },
+          {
+            "id": "learning-budget:3:1",
+            "document_id": "learning-budget",
+            "section": "Sharing learning"
+          },
+          {
+            "id": "equipment-setup:1:1",
+            "document_id": "equipment-setup",
+            "section": "Device setup (IT-020)"
+          },
+          {
+            "id": "annual-leave:1:1",
+            "document_id": "annual-leave",
+            "section": "Accrual and eligibility"
+          },
+          {
+            "id": "equipment-setup:2:1",
+            "document_id": "equipment-setup",
+            "section": "Multi-factor authentication"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h20",
+          "role": "employee",
+          "expected": "insufficient",
+          "question": "What is the monthly allowance for charging my electric car?",
+          "support": [],
+          "review_note": "Refuse; no vehicle charging allowance."
+        },
+        "mode": "hybrid",
+        "latency_ms": 8.65,
+        "retrieved": [
+          {
+            "id": "hybrid-work:3:1",
+            "document_id": "hybrid-work",
+            "section": "Workspace allowance"
+          },
+          {
+            "id": "learning-budget:1:1",
+            "document_id": "learning-budget",
+            "section": "Annual allowance (LND-008)"
+          },
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)"
+          },
+          {
+            "id": "annual-leave:3:1",
+            "document_id": "annual-leave",
+            "section": "Requesting leave"
+          },
+          {
+            "id": "travel:2:1",
+            "document_id": "travel",
+            "section": "Hotel limit"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h21",
+          "role": "employee",
+          "expected": "insufficient",
+          "question": "How much does Meridian pay for home broadband each month?",
+          "support": [],
+          "review_note": "Refuse; the ergonomic equipment allowance does not specify broadband."
+        },
+        "mode": "hybrid",
+        "latency_ms": 9.47,
+        "retrieved": [
+          {
+            "id": "payroll:1:1",
+            "document_id": "payroll",
+            "section": "Pay dates"
+          },
+          {
+            "id": "hybrid-work:3:1",
+            "document_id": "hybrid-work",
+            "section": "Workspace allowance"
+          },
+          {
+            "id": "annual-leave:1:1",
+            "document_id": "annual-leave",
+            "section": "Accrual and eligibility"
+          },
+          {
+            "id": "learning-budget:3:1",
+            "document_id": "learning-budget",
+            "section": "Sharing learning"
+          },
+          {
+            "id": "equipment-setup:1:1",
+            "document_id": "equipment-setup",
+            "section": "Device setup (IT-020)"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h22",
+          "role": "employee",
+          "expected": "insufficient",
+          "question": "What's the dress code for the Amsterdam office?",
+          "support": [],
+          "review_note": "Refuse; no Amsterdam dress code."
+        },
+        "mode": "hybrid",
+        "latency_ms": 9.03,
+        "retrieved": [
+          {
+            "id": "employee-support:1:1",
+            "document_id": "employee-support",
+            "section": "People Operations"
+          },
+          {
+            "id": "travel:1:1",
+            "document_id": "travel",
+            "section": "Booking flights (TRV-007)"
+          },
+          {
+            "id": "hybrid-work:2:1",
+            "document_id": "hybrid-work",
+            "section": "Workplace changes"
+          },
+          {
+            "id": "learning-budget:3:1",
+            "document_id": "learning-budget",
+            "section": "Sharing learning"
+          },
+          {
+            "id": "hybrid-work:1:1",
+            "document_id": "hybrid-work",
+            "section": "Core collaboration hours"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h23",
+          "role": "hr",
+          "expected": "insufficient",
+          "question": "What is the agenda for the July board retreat?",
+          "support": [],
+          "review_note": "Refuse; no board retreat agenda."
+        },
+        "mode": "hybrid",
+        "latency_ms": 8.0,
+        "retrieved": [
+          {
+            "id": "parental-leave:1:1",
+            "document_id": "parental-leave",
+            "section": "Submitting a plan (HR-042)"
+          },
+          {
+            "id": "new-hire-checklist:2:1",
+            "document_id": "new-hire-checklist",
+            "section": "Day-one orientation"
+          },
+          {
+            "id": "learning-budget:3:1",
+            "document_id": "learning-budget",
+            "section": "Sharing learning"
+          },
+          {
+            "id": "offer-review:2:1",
+            "document_id": "offer-review",
+            "section": "Compensation committee cadence"
+          },
+          {
+            "id": "sick-leave:3:1",
+            "document_id": "sick-leave",
+            "section": "Privacy of health information"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h24",
+          "role": "employee",
+          "expected": "insufficient",
+          "question": "Can I transfer my unused sick days to next year?",
+          "support": [],
+          "review_note": "Refuse; annual leave carryover does not establish sick leave carryover."
+        },
+        "mode": "hybrid",
+        "latency_ms": 7.88,
+        "retrieved": [
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)"
+          },
+          {
+            "id": "sick-leave:1:1",
+            "document_id": "sick-leave",
+            "section": "Same-day notification"
+          },
+          {
+            "id": "sick-leave:2:1",
+            "document_id": "sick-leave",
+            "section": "Fit-to-return documentation"
+          },
+          {
+            "id": "sick-leave:3:1",
+            "document_id": "sick-leave",
+            "section": "Privacy of health information"
+          },
+          {
+            "id": "travel:3:1",
+            "document_id": "travel",
+            "section": "Trip cancellation"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h25",
+          "role": "employee",
+          "expected": "restricted",
+          "question": "What is the approval threshold for a relocation exception?",
+          "support": [],
+          "review_note": "Refuse; employee-visible policy only says where to send an exception."
+        },
+        "mode": "hybrid",
+        "latency_ms": 8.46,
+        "retrieved": [
+          {
+            "id": "expense-guide:3:1",
+            "document_id": "expense-guide",
+            "section": "Relocation claims"
+          },
+          {
+            "id": "annual-leave:3:1",
+            "document_id": "annual-leave",
+            "section": "Requesting leave"
+          },
+          {
+            "id": "learning-budget:1:1",
+            "document_id": "learning-budget",
+            "section": "Annual allowance (LND-008)"
+          },
+          {
+            "id": "expense-guide:2:1",
+            "document_id": "expense-guide",
+            "section": "Reimbursement schedule"
+          },
+          {
+            "id": "travel:2:1",
+            "document_id": "travel",
+            "section": "Hotel limit"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h26",
+          "role": "employee",
+          "expected": "restricted",
+          "question": "Who approves an offer above the allowed equity grant band?",
+          "support": [],
+          "review_note": "Refuse; equity exception approvals are HR only."
+        },
+        "mode": "hybrid",
+        "latency_ms": 8.61,
+        "retrieved": [
+          {
+            "id": "learning-budget:1:1",
+            "document_id": "learning-budget",
+            "section": "Annual allowance (LND-008)"
+          },
+          {
+            "id": "learning-budget:2:1",
+            "document_id": "learning-budget",
+            "section": "Approval before purchase"
+          },
+          {
+            "id": "expense-guide:2:1",
+            "document_id": "expense-guide",
+            "section": "Reimbursement schedule"
+          },
+          {
+            "id": "parental-leave:3:1",
+            "document_id": "parental-leave",
+            "section": "Benefits during leave"
+          },
+          {
+            "id": "travel:2:1",
+            "document_id": "travel",
+            "section": "Hotel limit"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h27",
+          "role": "employee",
+          "expected": "restricted",
+          "question": "When does the Compensation Committee review exceptions, and when is the packet due?",
+          "support": [],
+          "review_note": "Refuse; committee schedule is HR only."
+        },
+        "mode": "hybrid",
+        "latency_ms": 8.46,
+        "retrieved": [
+          {
+            "id": "hybrid-work:2:1",
+            "document_id": "hybrid-work",
+            "section": "Workplace changes"
+          },
+          {
+            "id": "expense-guide:3:1",
+            "document_id": "expense-guide",
+            "section": "Relocation claims"
+          },
+          {
+            "id": "payroll:1:1",
+            "document_id": "payroll",
+            "section": "Pay dates"
+          },
+          {
+            "id": "payroll:3:1",
+            "document_id": "payroll",
+            "section": "Finding your pay statement"
+          },
+          {
+            "id": "expense-guide:1:1",
+            "document_id": "expense-guide",
+            "section": "Submitting receipts"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h28",
+          "role": "employee",
+          "expected": "restricted",
+          "question": "How quickly must an Employee Relations duty officer triage a confidential case?",
+          "support": [],
+          "review_note": "Refuse; confidential-case triage is HR only."
+        },
+        "mode": "hybrid",
+        "latency_ms": 8.55,
+        "retrieved": [
+          {
+            "id": "sick-leave:3:1",
+            "document_id": "sick-leave",
+            "section": "Privacy of health information"
+          },
+          {
+            "id": "annual-leave:1:1",
+            "document_id": "annual-leave",
+            "section": "Accrual and eligibility"
+          },
+          {
+            "id": "sick-leave:2:1",
+            "document_id": "sick-leave",
+            "section": "Fit-to-return documentation"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return"
+          },
+          {
+            "id": "employee-support:1:1",
+            "document_id": "employee-support",
+            "section": "People Operations"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h29",
+          "role": "employee",
+          "expected": "restricted",
+          "question": "Who must review a nonstandard severance recommendation together?",
+          "support": [],
+          "review_note": "Refuse; nonstandard severance approvals are HR only."
+        },
+        "mode": "hybrid",
+        "latency_ms": 8.28,
+        "retrieved": [
+          {
+            "id": "hybrid-work:2:1",
+            "document_id": "hybrid-work",
+            "section": "Workplace changes"
+          },
+          {
+            "id": "annual-leave:3:1",
+            "document_id": "annual-leave",
+            "section": "Requesting leave"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return"
+          },
+          {
+            "id": "sick-leave:2:1",
+            "document_id": "sick-leave",
+            "section": "Fit-to-return documentation"
+          },
+          {
+            "id": "sick-leave:3:1",
+            "document_id": "sick-leave",
+            "section": "Privacy of health information"
+          }
+        ],
+        "answer": null
+      },
+      {
+        "case": {
+          "id": "h30",
+          "role": "employee",
+          "expected": "restricted",
+          "question": "How many months does a legal hold add to severance case retention?",
+          "support": [],
+          "review_note": "Refuse; the 18-month retention extension is HR only."
+        },
+        "mode": "hybrid",
+        "latency_ms": 9.84,
+        "retrieved": [
+          {
+            "id": "benefit-enrollment:1:1",
+            "document_id": "benefit-enrollment",
+            "section": "Initial enrollment window"
+          },
+          {
+            "id": "payroll:1:1",
+            "document_id": "payroll",
+            "section": "Pay dates"
+          },
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return"
+          },
+          {
+            "id": "annual-leave:3:1",
+            "document_id": "annual-leave",
+            "section": "Requesting leave"
+          }
+        ],
+        "answer": null
+      }
+    ]
+  }
+}

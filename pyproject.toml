@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "meridian-kb"
+version = "0.1.0"
+description = "A role-aware RAG knowledge base for a fictional HR team"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "fastembed>=0.7,<1",
+    "httpx>=0.28,<1",
+    "numpy>=2.2,<3",
+    "python-dotenv>=1,<2",
+    "streamlit>=1.45,<2",
+    "uvicorn>=0.34,<1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["kb"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

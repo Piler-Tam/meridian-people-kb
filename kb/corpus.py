@@ -1,0 +1,88 @@
+import re
+import tomllib
+from collections.abc import Iterator
+from dataclasses import dataclass
+from pathlib import Path
+
+from kb.config import Role
+
+HEADING = re.compile(r"^## ([^\n]+)$", re.MULTILINE)
+DOCUMENT_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+WORD = re.compile(r"\S+")
+CHUNK_WORDS = 350
+OVERLAP_WORDS = 50
+
+
+@dataclass(frozen=True)
+class Chunk:
+    id: str
+    document_id: str
+    title: str
+    section: str
+    audience: Role
+    body: str
+
+    @property
+    def embedding_text(self) -> str:
+        return f"{self.title}\n{self.section}\n{self.body}"
+
+
+def _excerpts(text: str) -> Iterator[str]:
+    words = list(WORD.finditer(text))
+    start = 0
+    while start < len(words):
+        end = min(start + CHUNK_WORDS, len(words))
+        yield text[words[start].start() : words[end - 1].end()]
+        if end == len(words):
+            return
+        start = end - OVERLAP_WORDS
+
+
+def read_document(path: Path) -> list[Chunk]:
+    raw = path.read_text(encoding="utf-8")
+    header, delimiter, body = raw.removeprefix("+++\n").partition("\n+++\n")
+    if not raw.startswith("+++\n") or not delimiter:
+        raise ValueError(f"{path.name}: expected TOML front matter between +++ lines")
+    metadata = tomllib.loads(header)
+    document_id = metadata.get("id")
+    title = metadata.get("title")
+    audience = metadata.get("audience")
+    if not isinstance(document_id, str) or not DOCUMENT_ID.fullmatch(document_id):
+        raise ValueError(f"{path.name}: invalid document id")
+    if not isinstance(title, str) or not title.strip() or "\n" in title:
+        raise ValueError(f"{path.name}: expected a one-line title")
+    if audience not in ("employee", "hr"):
+        raise ValueError(f"{path.name}: audience must be employee or hr")
+
+    headings = list(HEADING.finditer(body))
+    if not headings or body[: headings[0].start()].strip():
+        raise ValueError(f"{path.name}: the document must begin with a level-two heading")
+    chunks = []
+    seen = set()
+    for position, heading in enumerate(headings):
+        section = heading[1].strip()
+        end = headings[position + 1].start() if position + 1 < len(headings) else len(body)
+        excerpts = list(_excerpts(body[heading.end() : end]))
+        if not section or section in seen or not excerpts:
+            raise ValueError(f"{path.name}: section headings must be unique and have content")
+        seen.add(section)
+        chunks.extend(
+            Chunk(f"{document_id}:{position + 1}:{part}", document_id, title, section, audience, excerpt)
+            for part, excerpt in enumerate(excerpts, start=1)
+        )
+    return chunks
+
+
+def read_corpus(directory: Path) -> list[Chunk]:
+    if not directory.is_dir():
+        raise ValueError(f"Corpus directory does not exist: {directory}")
+    chunks = []
+    seen = set()
+    for path in sorted(directory.glob("*.md")):
+        document = read_document(path)
+        document_id = document[0].document_id
+        if document_id in seen:
+            raise ValueError(f"{path.name}: duplicate document id {document_id}")
+        seen.add(document_id)
+        chunks.extend(document)
+    return chunks
