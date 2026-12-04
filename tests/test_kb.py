@@ -141,7 +141,7 @@ def test_corpus_and_benchmark_labels():
     assert len({chunk.document_id for chunk in chunks}) == 22
     dev = load_cases(Path("data/eval/dev.jsonl"))
     heldout = load_cases(Path("data/eval/heldout.jsonl"))
-    assert len(dev) == 10
+    assert len(dev) == 11
     assert Counter(case.expected for case in heldout) == {"answered": 18, "insufficient": 6, "restricted": 6}
     assert not {case.question for case in dev} & {case.question for case in heldout}
     versions = load_cases(Path("data/eval/versions.jsonl"))

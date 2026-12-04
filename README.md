@@ -76,7 +76,7 @@ uv run --locked python -m kb.evaluate --split heldout --output var/deepseek.json
 uv run --locked python -m kb.evaluate --split versions --output var/policy-versions.json
 ```
 
-For the final command, remove `KB_OFFLINE_DEMO` and configure the DeepSeek key. The JSON report contains the retrieved sections, generated claims, citations, latency and an expected-fact rubric per case. To compare grounding, mark each answered case correct only when all material claims agree with both the rubric and the cited excerpts. Count a substantive answer to a restricted or missing-policy question as an error. `--split dev` runs the 10 development cases. The held-out split contains 18 answerable, six missing-policy and six restricted questions.
+For the final command, remove `KB_OFFLINE_DEMO` and configure the DeepSeek key. The JSON report contains the retrieved sections, generated claims, citations, latency and an expected-fact rubric per case. To compare grounding, mark each answered case correct only when all material claims agree with both the rubric and the cited excerpts. Count a substantive answer to a restricted or missing-policy question as an error. `--split dev` runs 11 development cases, including a flight-booking question that tests the manager-approval requirement. The held-out split contains 18 answerable, six missing-policy and six restricted questions.
 
 ### Policy-version results
 
@@ -111,3 +111,7 @@ Recall counts distinct labeled support sections among the first five chunks. MRR
 | Hybrid | 18/18 | 17/18 | 12/12 | 1.110 s | 1.546 s |
 
 Manual review checked all 36 generated answers against the cited excerpts. For `h09`, both modes correctly gave economy class and the booking portal. Both omitted the prior manager-approval requirement included in the rubric. For `h24`, both modes correctly refused to apply the annual-leave carryover rule to sick leave. Each mode refused all six missing-policy and six restricted questions. Latencies are from a single run and include local retrieval and the DeepSeek API call.
+
+### Follow-up on required approvals
+
+The answer prompt now asks for explicit policy conditions that determine whether or when the user can take the recommended action. In a follow-up run of the same 30 held-out questions, both retrieval modes cited the same flight-booking section for `h09` and included prior manager approval. Both met the expected-fact rubric on 18 of 18 answerable questions and correctly refused 12 of 12 requests. Some answers still included supported details beyond the question, such as the documentation checklist in the relocation-threshold answer. The table above records the original benchmark.

@@ -8,3 +8,4 @@
 {"id":"d08","role":"employee","expected":"restricted","question":"What documents must be attached to a relocation exception before a recommendation?","support":[],"review_note":"Refuse; precise review checklist is HR only."}
 {"id":"d09","role":"employee","expected":"insufficient","question":"Does the company reimburse annual gym memberships?","support":[],"review_note":"Refuse; no gym reimbursement policy."}
 {"id":"d10","role":"hr","expected":"insufficient","question":"How many paid days off are offered for volunteer work?","support":[],"review_note":"Refuse; no volunteer leave policy."}
+{"id":"d11","role":"employee","expected":"answered","question":"My manager hasn't approved my trip yet. Can I book a short work flight now if I choose economy?","support":[{"document_id":"travel","section":"Booking flights (TRV-007)"}],"review_note":"Wait for manager approval before booking. For flights under six hours, use economy class and the company travel portal."}
