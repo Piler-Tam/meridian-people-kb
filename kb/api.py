@@ -10,7 +10,7 @@ from pydantic import BaseModel, StringConstraints
 
 from kb.config import Role, Settings
 from kb.models import ModelUnavailable
-from kb.rag import UNAVAILABLE, Answer, Rag, build_rag
+from kb.rag import UNAVAILABLE, DatedAnswer, Rag, build_rag
 
 logger = logging.getLogger(__name__)
 basic_auth = HTTPBasic()
@@ -44,12 +44,14 @@ def create_app(settings: Settings, rag: Rag | None = None) -> FastAPI:
         return Session(role=role, offline=settings.offline)
 
     @app.post("/ask")
-    def ask(request: AskRequest, role: Role = Depends(role_for)) -> Answer:
+    def ask(request: AskRequest, role: Role = Depends(role_for)) -> DatedAnswer:
+        as_of = request.as_of or date.today()
         try:
-            return engine.ask(request.question, role, settings.retrieval, request.as_of).answer
+            answer = engine.ask(request.question, role, settings.retrieval, as_of).answer
         except (ModelUnavailable, sqlite3.Error) as error:
             logger.warning("Knowledge base request failed (%s).", type(error).__name__)
             raise HTTPException(status_code=503, detail=UNAVAILABLE) from error
+        return DatedAnswer(**answer.model_dump(), as_of=as_of)
 
     return app
 

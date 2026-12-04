@@ -8,6 +8,7 @@ from pathlib import Path
 import httpx
 import pytest
 from fastapi.testclient import TestClient
+from streamlit.testing.v1 import AppTest
 
 from kb.api import create_app
 from kb.config import Settings
@@ -85,7 +86,10 @@ def test_acl_filters_before_model_and_response(models_and_index, mode):
     assert client.post("/ask", json=question).status_code == 401
     employee = client.post("/ask", json=question, auth=("employee", "staff"))
     assert employee.status_code == 200
-    assert employee.json() == {"status": "insufficient", "message": INSUFFICIENT, "claims": [], "citations": []}
+    assert employee.json() == {
+        "status": "insufficient", "message": INSUFFICIENT, "claims": [], "citations": [],
+        "as_of": date.today().isoformat(),
+    }
     assert models.contexts[-1] == [PUBLIC]
     hr = client.post("/ask", json=question, auth=("hr", "people"))
     assert hr.json()["citations"][0]["excerpt"] == PRIVATE.body
@@ -178,6 +182,7 @@ def test_api_selects_and_cites_policy_effective_on_requested_date(tmp_path, monk
     question = {"question": "When does orientation start?", "filter_effective": False}
     for as_of, expected in [("2025-12-31", older), ("2026-01-01", newer), ("2027-01-01", future)]:
         response = client.post("/ask", json={**question, "as_of": as_of}, auth=auth)
+        assert response.json()["as_of"] == as_of
         citation, = response.json()["citations"]
         assert citation["document_id"] == expected.document_id
         assert citation["effective_from"] == expected.effective_from.isoformat()
@@ -216,3 +221,29 @@ def test_import_rejects_duplicate_effective_dates(tmp_path):
         )
     with pytest.raises(ValueError, match="duplicate effective date"):
         read_corpus(tmp_path)
+
+
+@pytest.mark.parametrize("response_date", [None, "2025-12-31"])
+def test_ui_rejects_answers_without_the_requested_policy_date(monkeypatch, response_date):
+    requested_date = date(2026, 1, 1)
+
+    def post(url, **options):
+        assert options["json"]["as_of"] == requested_date.isoformat()
+        body = {"status": "insufficient", "message": INSUFFICIENT, "claims": [], "citations": []}
+        if response_date is not None:
+            body["as_of"] = response_date
+        return httpx.Response(200, json=body, request=httpx.Request("POST", url))
+
+    monkeypatch.setattr(httpx, "post", post)
+    app = AppTest.from_file(Path(__file__).resolve().parents[1] / "kb" / "ui.py")
+    app.session_state["credentials"] = ("employee", "staff")
+    app.session_state["role"] = "employee"
+    app.session_state["offline"] = False
+    app.run()
+    app.text_input[0].set_value("how many unused leave can i carry over?")
+    app.date_input[0].set_value(requested_date)
+    next(button for button in app.button if button.label == "Search policies").click().run()
+
+    assert not app.exception
+    assert "could not confirm the selected policy date" in app.error[0].value
+    assert "result" not in app.session_state

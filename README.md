@@ -18,7 +18,7 @@ Copy `.env.example` to `.env` and set `DEEPSEEK_API_KEY` to use `deepseek-flash`
 Start the API and UI in two terminals in the repository root.
 
 ```sh
-uv run --locked uvicorn kb.api:app_factory --factory --host 127.0.0.1 --port 8000
+uv run --locked uvicorn kb.api:app_factory --factory --host 127.0.0.1 --port 8000 --reload --reload-dir kb
 ```
 
 ```sh
@@ -65,7 +65,7 @@ flowchart LR
 - Each dated edition is a full document with a distinct `id`, a shared `policy_id` and a TOML date such as `effective_from = 2026-01-01`. The latest edition effective on the query date is selected before access checks and ranking. If that edition is HR-only, employee searches cannot fall back to a superseded edition. Undated documents remain usable as before.
 - Dense search uses exact cosine ranking with `BAAI/bge-small-en-v1.5`. Hybrid search fuses the top 20 results from each of cosine search and SQLite BM25 with reciprocal rank fusion (`k=60`). The API sends up to five chunks to the answer model. `KB_RETRIEVAL=hybrid` enables that mode for the UI.
 - The API derives the role from the local demo credentials. Employee lexical search uses an index built solely from employee-visible chunks. An answer is accepted only when each claim has a nonempty list of known, retrieved citation IDs. The API fills in source metadata and excerpts from SQLite. Claim support is checked separately during evaluation.
-- `GET /session` verifies credentials and returns the role. `POST /ask` takes `{"question":"...","as_of":"2026-01-01"}` and returns `answered` with claims and citations, or `insufficient` with a common message. Omit `as_of` to use the server's current date. Dated citations include `effective_from`. Provider or index failures return HTTP 503 with a retry message.
+- `GET /session` verifies credentials and returns the role. `POST /ask` takes `{"question":"...","as_of":"2026-01-01"}` and returns the applied `as_of` date with either `answered` or `insufficient`. Omit `as_of` to use the server's current date. Dated citations include `effective_from`. Provider or index failures return HTTP 503 with a retry message.
 
 ## Evaluate
 

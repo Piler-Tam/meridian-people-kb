@@ -30,6 +30,10 @@ class Answer(BaseModel):
     citations: list[Citation]
 
 
+class DatedAnswer(Answer):
+    as_of: date
+
+
 @dataclass(frozen=True)
 class Outcome:
     answer: Answer

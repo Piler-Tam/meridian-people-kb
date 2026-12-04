@@ -6,10 +6,11 @@ import streamlit as st
 from dotenv import load_dotenv
 
 from kb.offline import CARRYOVER, FIRST_DAY, NO_POLICY, RELOCATION
-from kb.rag import UNAVAILABLE, Answer
+from kb.rag import UNAVAILABLE, Answer, DatedAnswer
 
 load_dotenv()
 API_URL = os.getenv("KB_API_URL", "http://127.0.0.1:8000").rstrip("/")
+DATE_UNVERIFIED = "The API could not confirm the selected policy date. Restart the knowledge base API and try again."
 
 
 def render_answer(answer: Answer) -> None:
@@ -92,15 +93,23 @@ def main() -> None:
         except httpx.HTTPError:
             st.error(UNAVAILABLE)
             return
+        try:
+            answer = DatedAnswer.model_validate(response.json())
+        except ValueError:
+            st.error(DATE_UNVERIFIED)
+            return
+        if answer.as_of != as_of:
+            st.error(DATE_UNVERIFIED)
+            return
         st.session_state.asked = question.strip()
-        st.session_state.answer_date = as_of
-        st.session_state.result = Answer.model_validate(response.json())
+        st.session_state.result = answer
 
-    if "result" in st.session_state:
+    result = st.session_state.get("result")
+    if isinstance(result, DatedAnswer):
         st.subheader("Answer")
-        st.caption(f"As of {st.session_state.answer_date.isoformat()}")
+        st.caption(f"As of {result.as_of.isoformat()}")
         st.text(st.session_state.asked)
-        render_answer(st.session_state.result)
+        render_answer(result)
 
 
 if __name__ == "__main__":
