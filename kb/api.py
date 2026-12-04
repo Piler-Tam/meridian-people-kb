@@ -1,6 +1,7 @@
 import logging
 import secrets
 import sqlite3
+from datetime import date
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException
@@ -18,6 +19,7 @@ Question = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1,
 
 class AskRequest(BaseModel):
     question: Question
+    as_of: date | None = None
 
 
 class Session(BaseModel):
@@ -44,7 +46,7 @@ def create_app(settings: Settings, rag: Rag | None = None) -> FastAPI:
     @app.post("/ask")
     def ask(request: AskRequest, role: Role = Depends(role_for)) -> Answer:
         try:
-            return engine.ask(request.question, role, settings.retrieval).answer
+            return engine.ask(request.question, role, settings.retrieval, request.as_of).answer
         except (ModelUnavailable, sqlite3.Error) as error:
             logger.warning("Knowledge base request failed (%s).", type(error).__name__)
             raise HTTPException(status_code=503, detail=UNAVAILABLE) from error

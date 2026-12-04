@@ -2,6 +2,8 @@
 id = "annual-leave"
 title = "Annual Leave Policy"
 audience = "employee"
+policy_id = "annual-leave"
+effective_from = 2026-01-01
 +++
 
 ## Accrual and eligibility

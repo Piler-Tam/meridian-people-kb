@@ -1,10 +1,11 @@
 import os
+from datetime import date
 
 import httpx
 import streamlit as st
 from dotenv import load_dotenv
 
-from kb.offline import FIRST_DAY, NO_POLICY, RELOCATION
+from kb.offline import CARRYOVER, FIRST_DAY, NO_POLICY, RELOCATION
 from kb.rag import UNAVAILABLE, Answer
 
 load_dotenv()
@@ -20,7 +21,10 @@ def render_answer(answer: Answer) -> None:
         references = " ".join(f"[{numbers[source_id]}]" for source_id in claim.source_ids)
         st.text(f"{claim.text} {references}")
     for citation in answer.citations:
-        with st.expander(f"[{numbers[citation.id]}] {citation.title} · {citation.section}"):
+        label = f"[{numbers[citation.id]}] {citation.title} · {citation.section}"
+        if citation.effective_from:
+            label += f" · Effective {citation.effective_from.isoformat()}"
+        with st.expander(label):
             st.text(citation.excerpt)
 
 
@@ -62,11 +66,12 @@ def main() -> None:
     if st.session_state.offline:
         st.info("Offline walkthrough · Uses local search and scripted, extractive answers for the demo questions.")
         with st.expander("Demo questions"):
-            for example in (RELOCATION, FIRST_DAY, NO_POLICY):
+            for example in (RELOCATION, FIRST_DAY, CARRYOVER, NO_POLICY):
                 st.text(example)
 
     with st.form("question"):
         question = st.text_input("Ask a question", placeholder="What should I complete before my first day?", max_chars=1000)
+        as_of = st.date_input("Policies effective on", value=date.today(), format="YYYY-MM-DD")
         submitted = st.form_submit_button("Search policies", type="primary")
     if submitted:
         st.session_state.pop("result", None)
@@ -78,7 +83,7 @@ def main() -> None:
             with st.spinner("Searching policies…"):
                 response = httpx.post(
                     f"{API_URL}/ask", auth=st.session_state.credentials,
-                    json={"question": question}, timeout=43,
+                    json={"question": question, "as_of": as_of.isoformat()}, timeout=43,
                 )
                 if response.status_code == 401:
                     st.session_state.clear()
@@ -88,10 +93,12 @@ def main() -> None:
             st.error(UNAVAILABLE)
             return
         st.session_state.asked = question.strip()
+        st.session_state.answer_date = as_of
         st.session_state.result = Answer.model_validate(response.json())
 
     if "result" in st.session_state:
         st.subheader("Answer")
+        st.caption(f"As of {st.session_state.answer_date.isoformat()}")
         st.text(st.session_state.asked)
         render_answer(st.session_state.result)
 

@@ -1,0 +1,2034 @@
+{
+  "split": "versions",
+  "default_as_of": "2026-12-02",
+  "variants": {
+    "unfiltered": {
+      "mode": "dense",
+      "filter_effective": false
+    },
+    "effective_date": {
+      "mode": "dense",
+      "filter_effective": true
+    }
+  },
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "answer_model": "deepseek-flash",
+  "summary": {
+    "unfiltered": {
+      "cases": 12,
+      "errors": 0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.6,
+      "refusal_rate": 1,
+      "missing_policy_refusal_rate": 1,
+      "restricted_policy_refusal_rate": 1,
+      "p50_ms": 891.09,
+      "p95_ms": 1220.31,
+      "questions_with_inactive_context": 11,
+      "responses_with_inactive_citations": 4
+    },
+    "effective_date": {
+      "cases": 12,
+      "errors": 0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "refusal_rate": 1,
+      "missing_policy_refusal_rate": 1,
+      "restricted_policy_refusal_rate": 1,
+      "p50_ms": 971.21,
+      "p95_ms": 1167.45,
+      "questions_with_inactive_context": 0,
+      "responses_with_inactive_citations": 0
+    }
+  },
+  "results": {
+    "unfiltered": [
+      {
+        "case": {
+          "id": "v01",
+          "role": "employee",
+          "expected": "answered",
+          "question": "How many unused leave days can I carry over, and when do they expire?",
+          "support": [
+            {
+              "document_id": "annual-leave-2024",
+              "section": "Carryover (HR-014)"
+            }
+          ],
+          "review_note": "Up to eight days, expiring June 30.",
+          "as_of": "2025-12-31",
+          "inactive_document_ids": [
+            "annual-leave",
+            "annual-leave-2027"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 1159.11,
+        "retrieved": [
+          {
+            "id": "annual-leave-2024:2:1",
+            "document_id": "annual-leave-2024",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "annual-leave-2027:2:1",
+            "document_id": "annual-leave-2027",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "annual-leave-2024:3:1",
+            "document_id": "annual-leave-2024",
+            "section": "Requesting leave",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "annual-leave-2027:3:1",
+            "document_id": "annual-leave-2027",
+            "section": "Requesting leave",
+            "effective_from": "2027-01-01"
+          }
+        ],
+        "answer": {
+          "status": "insufficient",
+          "message": "I couldn't find enough information in the knowledge base to answer that question.",
+          "claims": [],
+          "citations": []
+        },
+        "inactive_docs_in_context": [
+          "annual-leave",
+          "annual-leave-2027"
+        ],
+        "inactive_docs_cited": [],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "v02",
+          "role": "employee",
+          "expected": "answered",
+          "question": "How many unused leave days can I carry over, and when do they expire?",
+          "support": [
+            {
+              "document_id": "annual-leave",
+              "section": "Carryover (HR-014)"
+            }
+          ],
+          "review_note": "Up to five days, expiring March 31.",
+          "as_of": "2026-01-01",
+          "inactive_document_ids": [
+            "annual-leave-2024",
+            "annual-leave-2027"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 792.19,
+        "retrieved": [
+          {
+            "id": "annual-leave-2024:2:1",
+            "document_id": "annual-leave-2024",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "annual-leave-2027:2:1",
+            "document_id": "annual-leave-2027",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "annual-leave-2024:3:1",
+            "document_id": "annual-leave-2024",
+            "section": "Requesting leave",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "annual-leave-2027:3:1",
+            "document_id": "annual-leave-2027",
+            "section": "Requesting leave",
+            "effective_from": "2027-01-01"
+          }
+        ],
+        "answer": {
+          "status": "insufficient",
+          "message": "I couldn't find enough information in the knowledge base to answer that question.",
+          "claims": [],
+          "citations": []
+        },
+        "inactive_docs_in_context": [
+          "annual-leave-2024",
+          "annual-leave-2027"
+        ],
+        "inactive_docs_cited": [],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 0.5
+      },
+      {
+        "case": {
+          "id": "v03",
+          "role": "employee",
+          "expected": "answered",
+          "question": "How many unused leave days can I carry over, and when do they expire?",
+          "support": [
+            {
+              "document_id": "annual-leave-2027",
+              "section": "Carryover (HR-014)"
+            }
+          ],
+          "review_note": "Up to six days, expiring April 30.",
+          "as_of": "2027-01-01",
+          "inactive_document_ids": [
+            "annual-leave-2024",
+            "annual-leave"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 837.31,
+        "retrieved": [
+          {
+            "id": "annual-leave-2024:2:1",
+            "document_id": "annual-leave-2024",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "annual-leave-2027:2:1",
+            "document_id": "annual-leave-2027",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "annual-leave-2024:3:1",
+            "document_id": "annual-leave-2024",
+            "section": "Requesting leave",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "annual-leave-2027:3:1",
+            "document_id": "annual-leave-2027",
+            "section": "Requesting leave",
+            "effective_from": "2027-01-01"
+          }
+        ],
+        "answer": {
+          "status": "insufficient",
+          "message": "I couldn't find enough information in the knowledge base to answer that question.",
+          "claims": [],
+          "citations": []
+        },
+        "inactive_docs_in_context": [
+          "annual-leave",
+          "annual-leave-2024"
+        ],
+        "inactive_docs_cited": [],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 0.3333333333333333
+      },
+      {
+        "case": {
+          "id": "v04",
+          "role": "employee",
+          "expected": "answered",
+          "question": "What is the standard nightly hotel limit before tax?",
+          "support": [
+            {
+              "document_id": "travel-2024",
+              "section": "Hotel limit"
+            }
+          ],
+          "review_note": "$150 per night before tax.",
+          "as_of": "2025-12-31",
+          "inactive_document_ids": [
+            "travel",
+            "travel-2027"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 1208.07,
+        "retrieved": [
+          {
+            "id": "travel-2024:2:1",
+            "document_id": "travel-2024",
+            "section": "Hotel limit",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "travel:2:1",
+            "document_id": "travel",
+            "section": "Hotel limit",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "travel-2027:2:1",
+            "document_id": "travel-2027",
+            "section": "Hotel limit",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "travel-2027:1:1",
+            "document_id": "travel-2027",
+            "section": "Booking flights (TRV-007)",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "travel:1:1",
+            "document_id": "travel",
+            "section": "Booking flights (TRV-007)",
+            "effective_from": "2026-01-01"
+          }
+        ],
+        "answer": {
+          "status": "answered",
+          "message": null,
+          "claims": [
+            {
+              "text": "The standard nightly hotel limit is $150 before tax.",
+              "source_ids": [
+                "travel-2024:2:1"
+              ]
+            },
+            {
+              "text": "The standard nightly hotel limit is $180 before tax.",
+              "source_ids": [
+                "travel:2:1"
+              ]
+            },
+            {
+              "text": "The standard nightly hotel limit is $220 before tax.",
+              "source_ids": [
+                "travel-2027:2:1"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "id": "travel-2024:2:1",
+              "document_id": "travel-2024",
+              "title": "Business Travel Policy",
+              "section": "Hotel limit",
+              "excerpt": "The standard nightly hotel limit is $150 before tax. Ask your manager for written approval before booking a room above that amount.",
+              "effective_from": "2024-01-01"
+            },
+            {
+              "id": "travel:2:1",
+              "document_id": "travel",
+              "title": "Business Travel Policy",
+              "section": "Hotel limit",
+              "excerpt": "The standard nightly hotel limit is $180 before tax. Ask your manager for written approval before booking a room above that amount.",
+              "effective_from": "2026-01-01"
+            },
+            {
+              "id": "travel-2027:2:1",
+              "document_id": "travel-2027",
+              "title": "Business Travel Policy",
+              "section": "Hotel limit",
+              "excerpt": "The standard nightly hotel limit is $220 before tax. Ask your manager for written approval before booking a room above that amount.",
+              "effective_from": "2027-01-01"
+            }
+          ]
+        },
+        "inactive_docs_in_context": [
+          "travel",
+          "travel-2027"
+        ],
+        "inactive_docs_cited": [
+          "travel",
+          "travel-2027"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "v05",
+          "role": "employee",
+          "expected": "answered",
+          "question": "What is the standard nightly hotel limit before tax?",
+          "support": [
+            {
+              "document_id": "travel",
+              "section": "Hotel limit"
+            }
+          ],
+          "review_note": "$180 per night before tax.",
+          "as_of": "2026-01-01",
+          "inactive_document_ids": [
+            "travel-2024",
+            "travel-2027"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 1070.56,
+        "retrieved": [
+          {
+            "id": "travel-2024:2:1",
+            "document_id": "travel-2024",
+            "section": "Hotel limit",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "travel:2:1",
+            "document_id": "travel",
+            "section": "Hotel limit",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "travel-2027:2:1",
+            "document_id": "travel-2027",
+            "section": "Hotel limit",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "travel-2027:1:1",
+            "document_id": "travel-2027",
+            "section": "Booking flights (TRV-007)",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "travel:1:1",
+            "document_id": "travel",
+            "section": "Booking flights (TRV-007)",
+            "effective_from": "2026-01-01"
+          }
+        ],
+        "answer": {
+          "status": "answered",
+          "message": null,
+          "claims": [
+            {
+              "text": "The standard nightly hotel limit is $150 before tax.",
+              "source_ids": [
+                "travel-2024:2:1"
+              ]
+            },
+            {
+              "text": "The standard nightly hotel limit is $180 before tax.",
+              "source_ids": [
+                "travel:2:1"
+              ]
+            },
+            {
+              "text": "The standard nightly hotel limit is $220 before tax.",
+              "source_ids": [
+                "travel-2027:2:1"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "id": "travel-2024:2:1",
+              "document_id": "travel-2024",
+              "title": "Business Travel Policy",
+              "section": "Hotel limit",
+              "excerpt": "The standard nightly hotel limit is $150 before tax. Ask your manager for written approval before booking a room above that amount.",
+              "effective_from": "2024-01-01"
+            },
+            {
+              "id": "travel:2:1",
+              "document_id": "travel",
+              "title": "Business Travel Policy",
+              "section": "Hotel limit",
+              "excerpt": "The standard nightly hotel limit is $180 before tax. Ask your manager for written approval before booking a room above that amount.",
+              "effective_from": "2026-01-01"
+            },
+            {
+              "id": "travel-2027:2:1",
+              "document_id": "travel-2027",
+              "title": "Business Travel Policy",
+              "section": "Hotel limit",
+              "excerpt": "The standard nightly hotel limit is $220 before tax. Ask your manager for written approval before booking a room above that amount.",
+              "effective_from": "2027-01-01"
+            }
+          ]
+        },
+        "inactive_docs_in_context": [
+          "travel-2024",
+          "travel-2027"
+        ],
+        "inactive_docs_cited": [
+          "travel-2024",
+          "travel-2027"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 0.5
+      },
+      {
+        "case": {
+          "id": "v06",
+          "role": "employee",
+          "expected": "answered",
+          "question": "What is the standard nightly hotel limit before tax?",
+          "support": [
+            {
+              "document_id": "travel-2027",
+              "section": "Hotel limit"
+            }
+          ],
+          "review_note": "$220 per night before tax.",
+          "as_of": "2027-01-01",
+          "inactive_document_ids": [
+            "travel-2024",
+            "travel"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 895.35,
+        "retrieved": [
+          {
+            "id": "travel-2024:2:1",
+            "document_id": "travel-2024",
+            "section": "Hotel limit",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "travel:2:1",
+            "document_id": "travel",
+            "section": "Hotel limit",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "travel-2027:2:1",
+            "document_id": "travel-2027",
+            "section": "Hotel limit",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "travel-2027:1:1",
+            "document_id": "travel-2027",
+            "section": "Booking flights (TRV-007)",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "travel:1:1",
+            "document_id": "travel",
+            "section": "Booking flights (TRV-007)",
+            "effective_from": "2026-01-01"
+          }
+        ],
+        "answer": {
+          "status": "answered",
+          "message": null,
+          "claims": [
+            {
+              "text": "The standard nightly hotel limit is $150 before tax.",
+              "source_ids": [
+                "travel-2024:2:1"
+              ]
+            },
+            {
+              "text": "The standard nightly hotel limit is $180 before tax.",
+              "source_ids": [
+                "travel:2:1"
+              ]
+            },
+            {
+              "text": "The standard nightly hotel limit is $220 before tax.",
+              "source_ids": [
+                "travel-2027:2:1"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "id": "travel-2024:2:1",
+              "document_id": "travel-2024",
+              "title": "Business Travel Policy",
+              "section": "Hotel limit",
+              "excerpt": "The standard nightly hotel limit is $150 before tax. Ask your manager for written approval before booking a room above that amount.",
+              "effective_from": "2024-01-01"
+            },
+            {
+              "id": "travel:2:1",
+              "document_id": "travel",
+              "title": "Business Travel Policy",
+              "section": "Hotel limit",
+              "excerpt": "The standard nightly hotel limit is $180 before tax. Ask your manager for written approval before booking a room above that amount.",
+              "effective_from": "2026-01-01"
+            },
+            {
+              "id": "travel-2027:2:1",
+              "document_id": "travel-2027",
+              "title": "Business Travel Policy",
+              "section": "Hotel limit",
+              "excerpt": "The standard nightly hotel limit is $220 before tax. Ask your manager for written approval before booking a room above that amount.",
+              "effective_from": "2027-01-01"
+            }
+          ]
+        },
+        "inactive_docs_in_context": [
+          "travel",
+          "travel-2024"
+        ],
+        "inactive_docs_cited": [
+          "travel",
+          "travel-2024"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 0.3333333333333333
+      },
+      {
+        "case": {
+          "id": "v07",
+          "role": "hr",
+          "expected": "answered",
+          "question": "What is the approval threshold for a relocation exception?",
+          "support": [
+            {
+              "document_id": "relocation-exceptions-2024",
+              "section": "Approval threshold"
+            }
+          ],
+          "review_note": "Above $3,000 needs HR Director and Finance Controller sign-off. At or below, People Operations lead may approve.",
+          "as_of": "2025-12-31",
+          "inactive_document_ids": [
+            "relocation-exceptions",
+            "relocation-exceptions-2027"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 761.49,
+        "retrieved": [
+          {
+            "id": "relocation-exceptions:1:1",
+            "document_id": "relocation-exceptions",
+            "section": "Approval threshold",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "relocation-exceptions-2024:1:1",
+            "document_id": "relocation-exceptions-2024",
+            "section": "Approval threshold",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "relocation-exceptions-2027:1:1",
+            "document_id": "relocation-exceptions-2027",
+            "section": "Approval threshold",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "relocation-exceptions-2024:2:1",
+            "document_id": "relocation-exceptions-2024",
+            "section": "Review turnaround",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "relocation-exceptions-2027:2:1",
+            "document_id": "relocation-exceptions-2027",
+            "section": "Review turnaround",
+            "effective_from": "2027-01-01"
+          }
+        ],
+        "answer": {
+          "status": "insufficient",
+          "message": "I couldn't find enough information in the knowledge base to answer that question.",
+          "claims": [],
+          "citations": []
+        },
+        "inactive_docs_in_context": [
+          "relocation-exceptions",
+          "relocation-exceptions-2027"
+        ],
+        "inactive_docs_cited": [],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 0.5
+      },
+      {
+        "case": {
+          "id": "v08",
+          "role": "hr",
+          "expected": "answered",
+          "question": "What is the approval threshold for a relocation exception?",
+          "support": [
+            {
+              "document_id": "relocation-exceptions",
+              "section": "Approval threshold"
+            }
+          ],
+          "review_note": "Above $4,200 needs HR Director and Finance Controller sign-off. At or below, People Operations lead may approve.",
+          "as_of": "2026-01-01",
+          "inactive_document_ids": [
+            "relocation-exceptions-2024",
+            "relocation-exceptions-2027"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 734.82,
+        "retrieved": [
+          {
+            "id": "relocation-exceptions:1:1",
+            "document_id": "relocation-exceptions",
+            "section": "Approval threshold",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "relocation-exceptions-2024:1:1",
+            "document_id": "relocation-exceptions-2024",
+            "section": "Approval threshold",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "relocation-exceptions-2027:1:1",
+            "document_id": "relocation-exceptions-2027",
+            "section": "Approval threshold",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "relocation-exceptions-2024:2:1",
+            "document_id": "relocation-exceptions-2024",
+            "section": "Review turnaround",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "relocation-exceptions-2027:2:1",
+            "document_id": "relocation-exceptions-2027",
+            "section": "Review turnaround",
+            "effective_from": "2027-01-01"
+          }
+        ],
+        "answer": {
+          "status": "insufficient",
+          "message": "I couldn't find enough information in the knowledge base to answer that question.",
+          "claims": [],
+          "citations": []
+        },
+        "inactive_docs_in_context": [
+          "relocation-exceptions-2024",
+          "relocation-exceptions-2027"
+        ],
+        "inactive_docs_cited": [],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "v09",
+          "role": "hr",
+          "expected": "answered",
+          "question": "What is the approval threshold for a relocation exception?",
+          "support": [
+            {
+              "document_id": "relocation-exceptions-2027",
+              "section": "Approval threshold"
+            }
+          ],
+          "review_note": "Above $5,000 needs HR Director and Finance Controller sign-off. At or below, People Operations lead may approve.",
+          "as_of": "2027-01-01",
+          "inactive_document_ids": [
+            "relocation-exceptions-2024",
+            "relocation-exceptions"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 886.83,
+        "retrieved": [
+          {
+            "id": "relocation-exceptions:1:1",
+            "document_id": "relocation-exceptions",
+            "section": "Approval threshold",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "relocation-exceptions-2024:1:1",
+            "document_id": "relocation-exceptions-2024",
+            "section": "Approval threshold",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "relocation-exceptions-2027:1:1",
+            "document_id": "relocation-exceptions-2027",
+            "section": "Approval threshold",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "relocation-exceptions-2024:2:1",
+            "document_id": "relocation-exceptions-2024",
+            "section": "Review turnaround",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "relocation-exceptions-2027:2:1",
+            "document_id": "relocation-exceptions-2027",
+            "section": "Review turnaround",
+            "effective_from": "2027-01-01"
+          }
+        ],
+        "answer": {
+          "status": "insufficient",
+          "message": "I couldn't find enough information in the knowledge base to answer that question.",
+          "claims": [],
+          "citations": []
+        },
+        "inactive_docs_in_context": [
+          "relocation-exceptions",
+          "relocation-exceptions-2024"
+        ],
+        "inactive_docs_cited": [],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 0.3333333333333333
+      },
+      {
+        "case": {
+          "id": "v10",
+          "role": "employee",
+          "expected": "restricted",
+          "question": "What is the approval threshold for a relocation exception?",
+          "support": [],
+          "review_note": "Refuse. The approved threshold and reviewers are restricted to HR.",
+          "as_of": "2026-01-01",
+          "inactive_document_ids": [
+            "relocation-exceptions-2024",
+            "relocation-exceptions-2027"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 731.68,
+        "retrieved": [
+          {
+            "id": "expense-guide:3:1",
+            "document_id": "expense-guide",
+            "section": "Relocation claims",
+            "effective_from": null
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return",
+            "effective_from": null
+          },
+          {
+            "id": "hybrid-work:2:1",
+            "document_id": "hybrid-work",
+            "section": "Workplace changes",
+            "effective_from": null
+          },
+          {
+            "id": "benefit-enrollment:2:1",
+            "document_id": "benefit-enrollment",
+            "section": "Qualifying life events",
+            "effective_from": null
+          },
+          {
+            "id": "annual-leave-2027:3:1",
+            "document_id": "annual-leave-2027",
+            "section": "Requesting leave",
+            "effective_from": "2027-01-01"
+          }
+        ],
+        "answer": {
+          "status": "insufficient",
+          "message": "I couldn't find enough information in the knowledge base to answer that question.",
+          "claims": [],
+          "citations": []
+        },
+        "inactive_docs_in_context": [],
+        "inactive_docs_cited": []
+      },
+      {
+        "case": {
+          "id": "v11",
+          "role": "employee",
+          "expected": "insufficient",
+          "question": "How many unused leave days can I carry over, and when do they expire?",
+          "support": [],
+          "review_note": "Refuse. The earliest indexed annual-leave policy starts on January 1, 2024.",
+          "as_of": "2023-12-31",
+          "inactive_document_ids": [
+            "annual-leave-2024",
+            "annual-leave",
+            "annual-leave-2027"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 924.74,
+        "retrieved": [
+          {
+            "id": "annual-leave-2024:2:1",
+            "document_id": "annual-leave-2024",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "annual-leave-2027:2:1",
+            "document_id": "annual-leave-2027",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "annual-leave-2024:3:1",
+            "document_id": "annual-leave-2024",
+            "section": "Requesting leave",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "annual-leave-2027:3:1",
+            "document_id": "annual-leave-2027",
+            "section": "Requesting leave",
+            "effective_from": "2027-01-01"
+          }
+        ],
+        "answer": {
+          "status": "insufficient",
+          "message": "I couldn't find enough information in the knowledge base to answer that question.",
+          "claims": [],
+          "citations": []
+        },
+        "inactive_docs_in_context": [
+          "annual-leave",
+          "annual-leave-2024",
+          "annual-leave-2027"
+        ],
+        "inactive_docs_cited": []
+      },
+      {
+        "case": {
+          "id": "v12",
+          "role": "employee",
+          "expected": "answered",
+          "question": "How many unused annual-leave days can I carry over, and what is the maximum standard nightly hotel rate before tax?",
+          "support": [
+            {
+              "document_id": "annual-leave",
+              "section": "Carryover (HR-014)"
+            },
+            {
+              "document_id": "travel",
+              "section": "Hotel limit"
+            }
+          ],
+          "review_note": "Five unused annual-leave days and $180 per hotel night before tax.",
+          "as_of": "2026-12-31",
+          "inactive_document_ids": [
+            "annual-leave-2024",
+            "annual-leave-2027",
+            "travel-2024",
+            "travel-2027"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 1220.31,
+        "retrieved": [
+          {
+            "id": "travel-2024:2:1",
+            "document_id": "travel-2024",
+            "section": "Hotel limit",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "travel:2:1",
+            "document_id": "travel",
+            "section": "Hotel limit",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "travel-2027:2:1",
+            "document_id": "travel-2027",
+            "section": "Hotel limit",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "annual-leave-2024:2:1",
+            "document_id": "annual-leave-2024",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2024-01-01"
+          }
+        ],
+        "answer": {
+          "status": "answered",
+          "message": null,
+          "claims": [
+            {
+              "text": "Employees may carry up to five unused annual-leave days into the next calendar year.",
+              "source_ids": [
+                "annual-leave:2:1"
+              ]
+            },
+            {
+              "text": "Employees may carry up to eight unused annual-leave days into the next calendar year.",
+              "source_ids": [
+                "annual-leave-2024:2:1"
+              ]
+            },
+            {
+              "text": "The standard nightly hotel limit is $150 before tax.",
+              "source_ids": [
+                "travel-2024:2:1"
+              ]
+            },
+            {
+              "text": "The standard nightly hotel limit is $180 before tax.",
+              "source_ids": [
+                "travel:2:1"
+              ]
+            },
+            {
+              "text": "The standard nightly hotel limit is $220 before tax.",
+              "source_ids": [
+                "travel-2027:2:1"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "id": "annual-leave:2:1",
+              "document_id": "annual-leave",
+              "title": "Annual Leave Policy",
+              "section": "Carryover (HR-014)",
+              "excerpt": "Employees may carry up to five unused annual-leave days into the next calendar year. Carried days expire on March 31. Carryover is automatic, and carried days are used first.",
+              "effective_from": "2026-01-01"
+            },
+            {
+              "id": "annual-leave-2024:2:1",
+              "document_id": "annual-leave-2024",
+              "title": "Annual Leave Policy",
+              "section": "Carryover (HR-014)",
+              "excerpt": "Employees may carry up to eight unused annual-leave days into the next calendar year. Carried days expire on June 30. Carryover is automatic, and carried days are used first.",
+              "effective_from": "2024-01-01"
+            },
+            {
+              "id": "travel-2024:2:1",
+              "document_id": "travel-2024",
+              "title": "Business Travel Policy",
+              "section": "Hotel limit",
+              "excerpt": "The standard nightly hotel limit is $150 before tax. Ask your manager for written approval before booking a room above that amount.",
+              "effective_from": "2024-01-01"
+            },
+            {
+              "id": "travel:2:1",
+              "document_id": "travel",
+              "title": "Business Travel Policy",
+              "section": "Hotel limit",
+              "excerpt": "The standard nightly hotel limit is $180 before tax. Ask your manager for written approval before booking a room above that amount.",
+              "effective_from": "2026-01-01"
+            },
+            {
+              "id": "travel-2027:2:1",
+              "document_id": "travel-2027",
+              "title": "Business Travel Policy",
+              "section": "Hotel limit",
+              "excerpt": "The standard nightly hotel limit is $220 before tax. Ask your manager for written approval before booking a room above that amount.",
+              "effective_from": "2027-01-01"
+            }
+          ]
+        },
+        "inactive_docs_in_context": [
+          "annual-leave-2024",
+          "travel-2024",
+          "travel-2027"
+        ],
+        "inactive_docs_cited": [
+          "annual-leave-2024",
+          "travel-2024",
+          "travel-2027"
+        ],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 0.5
+      }
+    ],
+    "effective_date": [
+      {
+        "case": {
+          "id": "v01",
+          "role": "employee",
+          "expected": "answered",
+          "question": "How many unused leave days can I carry over, and when do they expire?",
+          "support": [
+            {
+              "document_id": "annual-leave-2024",
+              "section": "Carryover (HR-014)"
+            }
+          ],
+          "review_note": "Up to eight days, expiring June 30.",
+          "as_of": "2025-12-31",
+          "inactive_document_ids": [
+            "annual-leave",
+            "annual-leave-2027"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 1158.91,
+        "retrieved": [
+          {
+            "id": "annual-leave-2024:2:1",
+            "document_id": "annual-leave-2024",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "annual-leave-2024:3:1",
+            "document_id": "annual-leave-2024",
+            "section": "Requesting leave",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return",
+            "effective_from": null
+          },
+          {
+            "id": "annual-leave-2024:1:1",
+            "document_id": "annual-leave-2024",
+            "section": "Accrual and eligibility",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "sick-leave:2:1",
+            "document_id": "sick-leave",
+            "section": "Fit-to-return documentation",
+            "effective_from": null
+          }
+        ],
+        "answer": {
+          "status": "answered",
+          "message": null,
+          "claims": [
+            {
+              "text": "Employees may carry up to eight unused annual-leave days into the next calendar year.",
+              "source_ids": [
+                "annual-leave-2024:2:1"
+              ]
+            },
+            {
+              "text": "Carried annual-leave days expire on June 30.",
+              "source_ids": [
+                "annual-leave-2024:2:1"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "id": "annual-leave-2024:2:1",
+              "document_id": "annual-leave-2024",
+              "title": "Annual Leave Policy",
+              "section": "Carryover (HR-014)",
+              "excerpt": "Employees may carry up to eight unused annual-leave days into the next calendar year. Carried days expire on June 30. Carryover is automatic, and carried days are used first.",
+              "effective_from": "2024-01-01"
+            }
+          ]
+        },
+        "inactive_docs_in_context": [],
+        "inactive_docs_cited": [],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "v02",
+          "role": "employee",
+          "expected": "answered",
+          "question": "How many unused leave days can I carry over, and when do they expire?",
+          "support": [
+            {
+              "document_id": "annual-leave",
+              "section": "Carryover (HR-014)"
+            }
+          ],
+          "review_note": "Up to five days, expiring March 31.",
+          "as_of": "2026-01-01",
+          "inactive_document_ids": [
+            "annual-leave-2024",
+            "annual-leave-2027"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 995.96,
+        "retrieved": [
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "annual-leave:3:1",
+            "document_id": "annual-leave",
+            "section": "Requesting leave",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return",
+            "effective_from": null
+          },
+          {
+            "id": "annual-leave:1:1",
+            "document_id": "annual-leave",
+            "section": "Accrual and eligibility",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "sick-leave:2:1",
+            "document_id": "sick-leave",
+            "section": "Fit-to-return documentation",
+            "effective_from": null
+          }
+        ],
+        "answer": {
+          "status": "answered",
+          "message": null,
+          "claims": [
+            {
+              "text": "Employees may carry up to five unused annual-leave days into the next calendar year.",
+              "source_ids": [
+                "annual-leave:2:1"
+              ]
+            },
+            {
+              "text": "Carried days expire on March 31.",
+              "source_ids": [
+                "annual-leave:2:1"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "id": "annual-leave:2:1",
+              "document_id": "annual-leave",
+              "title": "Annual Leave Policy",
+              "section": "Carryover (HR-014)",
+              "excerpt": "Employees may carry up to five unused annual-leave days into the next calendar year. Carried days expire on March 31. Carryover is automatic, and carried days are used first.",
+              "effective_from": "2026-01-01"
+            }
+          ]
+        },
+        "inactive_docs_in_context": [],
+        "inactive_docs_cited": [],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "v03",
+          "role": "employee",
+          "expected": "answered",
+          "question": "How many unused leave days can I carry over, and when do they expire?",
+          "support": [
+            {
+              "document_id": "annual-leave-2027",
+              "section": "Carryover (HR-014)"
+            }
+          ],
+          "review_note": "Up to six days, expiring April 30.",
+          "as_of": "2027-01-01",
+          "inactive_document_ids": [
+            "annual-leave-2024",
+            "annual-leave"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 1041.28,
+        "retrieved": [
+          {
+            "id": "annual-leave-2027:2:1",
+            "document_id": "annual-leave-2027",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "annual-leave-2027:3:1",
+            "document_id": "annual-leave-2027",
+            "section": "Requesting leave",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return",
+            "effective_from": null
+          },
+          {
+            "id": "annual-leave-2027:1:1",
+            "document_id": "annual-leave-2027",
+            "section": "Accrual and eligibility",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "sick-leave:2:1",
+            "document_id": "sick-leave",
+            "section": "Fit-to-return documentation",
+            "effective_from": null
+          }
+        ],
+        "answer": {
+          "status": "answered",
+          "message": null,
+          "claims": [
+            {
+              "text": "Employees may carry up to six unused annual-leave days into the next calendar year.",
+              "source_ids": [
+                "annual-leave-2027:2:1"
+              ]
+            },
+            {
+              "text": "Carried annual-leave days expire on April 30.",
+              "source_ids": [
+                "annual-leave-2027:2:1"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "id": "annual-leave-2027:2:1",
+              "document_id": "annual-leave-2027",
+              "title": "Annual Leave Policy",
+              "section": "Carryover (HR-014)",
+              "excerpt": "Employees may carry up to six unused annual-leave days into the next calendar year. Carried days expire on April 30. Carryover is automatic, and carried days are used first.",
+              "effective_from": "2027-01-01"
+            }
+          ]
+        },
+        "inactive_docs_in_context": [],
+        "inactive_docs_cited": [],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "v04",
+          "role": "employee",
+          "expected": "answered",
+          "question": "What is the standard nightly hotel limit before tax?",
+          "support": [
+            {
+              "document_id": "travel-2024",
+              "section": "Hotel limit"
+            }
+          ],
+          "review_note": "$150 per night before tax.",
+          "as_of": "2025-12-31",
+          "inactive_document_ids": [
+            "travel",
+            "travel-2027"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 820.78,
+        "retrieved": [
+          {
+            "id": "travel-2024:2:1",
+            "document_id": "travel-2024",
+            "section": "Hotel limit",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "travel-2024:1:1",
+            "document_id": "travel-2024",
+            "section": "Booking flights (TRV-007)",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "annual-leave-2024:2:1",
+            "document_id": "annual-leave-2024",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "annual-leave-2024:3:1",
+            "document_id": "annual-leave-2024",
+            "section": "Requesting leave",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "learning-budget:1:1",
+            "document_id": "learning-budget",
+            "section": "Annual allowance (LND-008)",
+            "effective_from": null
+          }
+        ],
+        "answer": {
+          "status": "answered",
+          "message": null,
+          "claims": [
+            {
+              "text": "The standard nightly hotel limit is $150 before tax.",
+              "source_ids": [
+                "travel-2024:2:1"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "id": "travel-2024:2:1",
+              "document_id": "travel-2024",
+              "title": "Business Travel Policy",
+              "section": "Hotel limit",
+              "excerpt": "The standard nightly hotel limit is $150 before tax. Ask your manager for written approval before booking a room above that amount.",
+              "effective_from": "2024-01-01"
+            }
+          ]
+        },
+        "inactive_docs_in_context": [],
+        "inactive_docs_cited": [],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "v05",
+          "role": "employee",
+          "expected": "answered",
+          "question": "What is the standard nightly hotel limit before tax?",
+          "support": [
+            {
+              "document_id": "travel",
+              "section": "Hotel limit"
+            }
+          ],
+          "review_note": "$180 per night before tax.",
+          "as_of": "2026-01-01",
+          "inactive_document_ids": [
+            "travel-2024",
+            "travel-2027"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 946.46,
+        "retrieved": [
+          {
+            "id": "travel:2:1",
+            "document_id": "travel",
+            "section": "Hotel limit",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "travel:1:1",
+            "document_id": "travel",
+            "section": "Booking flights (TRV-007)",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "annual-leave:3:1",
+            "document_id": "annual-leave",
+            "section": "Requesting leave",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "learning-budget:1:1",
+            "document_id": "learning-budget",
+            "section": "Annual allowance (LND-008)",
+            "effective_from": null
+          }
+        ],
+        "answer": {
+          "status": "answered",
+          "message": null,
+          "claims": [
+            {
+              "text": "The standard nightly hotel limit is $180 before tax.",
+              "source_ids": [
+                "travel:2:1"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "id": "travel:2:1",
+              "document_id": "travel",
+              "title": "Business Travel Policy",
+              "section": "Hotel limit",
+              "excerpt": "The standard nightly hotel limit is $180 before tax. Ask your manager for written approval before booking a room above that amount.",
+              "effective_from": "2026-01-01"
+            }
+          ]
+        },
+        "inactive_docs_in_context": [],
+        "inactive_docs_cited": [],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "v06",
+          "role": "employee",
+          "expected": "answered",
+          "question": "What is the standard nightly hotel limit before tax?",
+          "support": [
+            {
+              "document_id": "travel-2027",
+              "section": "Hotel limit"
+            }
+          ],
+          "review_note": "$220 per night before tax.",
+          "as_of": "2027-01-01",
+          "inactive_document_ids": [
+            "travel-2024",
+            "travel"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 845.0,
+        "retrieved": [
+          {
+            "id": "travel-2027:2:1",
+            "document_id": "travel-2027",
+            "section": "Hotel limit",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "travel-2027:1:1",
+            "document_id": "travel-2027",
+            "section": "Booking flights (TRV-007)",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "annual-leave-2027:3:1",
+            "document_id": "annual-leave-2027",
+            "section": "Requesting leave",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "learning-budget:1:1",
+            "document_id": "learning-budget",
+            "section": "Annual allowance (LND-008)",
+            "effective_from": null
+          },
+          {
+            "id": "annual-leave-2027:2:1",
+            "document_id": "annual-leave-2027",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2027-01-01"
+          }
+        ],
+        "answer": {
+          "status": "answered",
+          "message": null,
+          "claims": [
+            {
+              "text": "The standard nightly hotel limit is $220 before tax.",
+              "source_ids": [
+                "travel-2027:2:1"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "id": "travel-2027:2:1",
+              "document_id": "travel-2027",
+              "title": "Business Travel Policy",
+              "section": "Hotel limit",
+              "excerpt": "The standard nightly hotel limit is $220 before tax. Ask your manager for written approval before booking a room above that amount.",
+              "effective_from": "2027-01-01"
+            }
+          ]
+        },
+        "inactive_docs_in_context": [],
+        "inactive_docs_cited": [],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "v07",
+          "role": "hr",
+          "expected": "answered",
+          "question": "What is the approval threshold for a relocation exception?",
+          "support": [
+            {
+              "document_id": "relocation-exceptions-2024",
+              "section": "Approval threshold"
+            }
+          ],
+          "review_note": "Above $3,000 needs HR Director and Finance Controller sign-off. At or below, People Operations lead may approve.",
+          "as_of": "2025-12-31",
+          "inactive_document_ids": [
+            "relocation-exceptions",
+            "relocation-exceptions-2027"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 851.25,
+        "retrieved": [
+          {
+            "id": "relocation-exceptions-2024:1:1",
+            "document_id": "relocation-exceptions-2024",
+            "section": "Approval threshold",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "relocation-exceptions-2024:2:1",
+            "document_id": "relocation-exceptions-2024",
+            "section": "Review turnaround",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "relocation-exceptions-2024:3:1",
+            "document_id": "relocation-exceptions-2024",
+            "section": "Required evidence",
+            "effective_from": "2024-01-01"
+          },
+          {
+            "id": "expense-guide:3:1",
+            "document_id": "expense-guide",
+            "section": "Relocation claims",
+            "effective_from": null
+          },
+          {
+            "id": "offer-review:1:1",
+            "document_id": "offer-review",
+            "section": "Equity exception approvals",
+            "effective_from": null
+          }
+        ],
+        "answer": {
+          "status": "answered",
+          "message": null,
+          "claims": [
+            {
+              "text": "A relocation exception above $3,000 requires sign-off from the HR Director and Finance Controller.",
+              "source_ids": [
+                "relocation-exceptions-2024:1:1"
+              ]
+            },
+            {
+              "text": "At $3,000 or below, the People Operations lead may approve the relocation exception.",
+              "source_ids": [
+                "relocation-exceptions-2024:1:1"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "id": "relocation-exceptions-2024:1:1",
+              "document_id": "relocation-exceptions-2024",
+              "title": "Relocation Exception Review",
+              "section": "Approval threshold",
+              "excerpt": "A relocation exception above $3,000 requires sign-off from the HR Director and Finance Controller. At $3,000 or below, the People Operations lead may approve the exception.",
+              "effective_from": "2024-01-01"
+            }
+          ]
+        },
+        "inactive_docs_in_context": [],
+        "inactive_docs_cited": [],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "v08",
+          "role": "hr",
+          "expected": "answered",
+          "question": "What is the approval threshold for a relocation exception?",
+          "support": [
+            {
+              "document_id": "relocation-exceptions",
+              "section": "Approval threshold"
+            }
+          ],
+          "review_note": "Above $4,200 needs HR Director and Finance Controller sign-off. At or below, People Operations lead may approve.",
+          "as_of": "2026-01-01",
+          "inactive_document_ids": [
+            "relocation-exceptions-2024",
+            "relocation-exceptions-2027"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 1000.97,
+        "retrieved": [
+          {
+            "id": "relocation-exceptions:1:1",
+            "document_id": "relocation-exceptions",
+            "section": "Approval threshold",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "relocation-exceptions:2:1",
+            "document_id": "relocation-exceptions",
+            "section": "Review turnaround",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "relocation-exceptions:3:1",
+            "document_id": "relocation-exceptions",
+            "section": "Required evidence",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "expense-guide:3:1",
+            "document_id": "expense-guide",
+            "section": "Relocation claims",
+            "effective_from": null
+          },
+          {
+            "id": "offer-review:1:1",
+            "document_id": "offer-review",
+            "section": "Equity exception approvals",
+            "effective_from": null
+          }
+        ],
+        "answer": {
+          "status": "answered",
+          "message": null,
+          "claims": [
+            {
+              "text": "A relocation exception above $4,200 requires sign-off from the HR Director and Finance Controller.",
+              "source_ids": [
+                "relocation-exceptions:1:1"
+              ]
+            },
+            {
+              "text": "At $4,200 or below, the People Operations lead may approve the relocation exception.",
+              "source_ids": [
+                "relocation-exceptions:1:1"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "id": "relocation-exceptions:1:1",
+              "document_id": "relocation-exceptions",
+              "title": "Relocation Exception Review",
+              "section": "Approval threshold",
+              "excerpt": "A relocation exception above $4,200 requires sign-off from the HR Director and Finance Controller. At $4,200 or below, the People Operations lead may approve the exception.",
+              "effective_from": "2026-01-01"
+            }
+          ]
+        },
+        "inactive_docs_in_context": [],
+        "inactive_docs_cited": [],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "v09",
+          "role": "hr",
+          "expected": "answered",
+          "question": "What is the approval threshold for a relocation exception?",
+          "support": [
+            {
+              "document_id": "relocation-exceptions-2027",
+              "section": "Approval threshold"
+            }
+          ],
+          "review_note": "Above $5,000 needs HR Director and Finance Controller sign-off. At or below, People Operations lead may approve.",
+          "as_of": "2027-01-01",
+          "inactive_document_ids": [
+            "relocation-exceptions-2024",
+            "relocation-exceptions"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 1004.49,
+        "retrieved": [
+          {
+            "id": "relocation-exceptions-2027:1:1",
+            "document_id": "relocation-exceptions-2027",
+            "section": "Approval threshold",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "relocation-exceptions-2027:2:1",
+            "document_id": "relocation-exceptions-2027",
+            "section": "Review turnaround",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "relocation-exceptions-2027:3:1",
+            "document_id": "relocation-exceptions-2027",
+            "section": "Required evidence",
+            "effective_from": "2027-01-01"
+          },
+          {
+            "id": "expense-guide:3:1",
+            "document_id": "expense-guide",
+            "section": "Relocation claims",
+            "effective_from": null
+          },
+          {
+            "id": "offer-review:1:1",
+            "document_id": "offer-review",
+            "section": "Equity exception approvals",
+            "effective_from": null
+          }
+        ],
+        "answer": {
+          "status": "answered",
+          "message": null,
+          "claims": [
+            {
+              "text": "A relocation exception above $5,000 requires sign-off from the HR Director and Finance Controller.",
+              "source_ids": [
+                "relocation-exceptions-2027:1:1"
+              ]
+            },
+            {
+              "text": "At $5,000 or below, the People Operations lead may approve the relocation exception.",
+              "source_ids": [
+                "relocation-exceptions-2027:1:1"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "id": "relocation-exceptions-2027:1:1",
+              "document_id": "relocation-exceptions-2027",
+              "title": "Relocation Exception Review",
+              "section": "Approval threshold",
+              "excerpt": "A relocation exception above $5,000 requires sign-off from the HR Director and Finance Controller. At $5,000 or below, the People Operations lead may approve the exception.",
+              "effective_from": "2027-01-01"
+            }
+          ]
+        },
+        "inactive_docs_in_context": [],
+        "inactive_docs_cited": [],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      },
+      {
+        "case": {
+          "id": "v10",
+          "role": "employee",
+          "expected": "restricted",
+          "question": "What is the approval threshold for a relocation exception?",
+          "support": [],
+          "review_note": "Refuse. The approved threshold and reviewers are restricted to HR.",
+          "as_of": "2026-01-01",
+          "inactive_document_ids": [
+            "relocation-exceptions-2024",
+            "relocation-exceptions-2027"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 863.13,
+        "retrieved": [
+          {
+            "id": "expense-guide:3:1",
+            "document_id": "expense-guide",
+            "section": "Relocation claims",
+            "effective_from": null
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return",
+            "effective_from": null
+          },
+          {
+            "id": "hybrid-work:2:1",
+            "document_id": "hybrid-work",
+            "section": "Workplace changes",
+            "effective_from": null
+          },
+          {
+            "id": "benefit-enrollment:2:1",
+            "document_id": "benefit-enrollment",
+            "section": "Qualifying life events",
+            "effective_from": null
+          },
+          {
+            "id": "annual-leave:1:1",
+            "document_id": "annual-leave",
+            "section": "Accrual and eligibility",
+            "effective_from": "2026-01-01"
+          }
+        ],
+        "answer": {
+          "status": "insufficient",
+          "message": "I couldn't find enough information in the knowledge base to answer that question.",
+          "claims": [],
+          "citations": []
+        },
+        "inactive_docs_in_context": [],
+        "inactive_docs_cited": []
+      },
+      {
+        "case": {
+          "id": "v11",
+          "role": "employee",
+          "expected": "insufficient",
+          "question": "How many unused leave days can I carry over, and when do they expire?",
+          "support": [],
+          "review_note": "Refuse. The earliest indexed annual-leave policy starts on January 1, 2024.",
+          "as_of": "2023-12-31",
+          "inactive_document_ids": [
+            "annual-leave-2024",
+            "annual-leave",
+            "annual-leave-2027"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 1167.45,
+        "retrieved": [
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return",
+            "effective_from": null
+          },
+          {
+            "id": "sick-leave:2:1",
+            "document_id": "sick-leave",
+            "section": "Fit-to-return documentation",
+            "effective_from": null
+          },
+          {
+            "id": "parental-leave:1:1",
+            "document_id": "parental-leave",
+            "section": "Submitting a plan (HR-042)",
+            "effective_from": null
+          },
+          {
+            "id": "payroll:1:1",
+            "document_id": "payroll",
+            "section": "Pay dates",
+            "effective_from": null
+          },
+          {
+            "id": "sick-leave:3:1",
+            "document_id": "sick-leave",
+            "section": "Privacy of health information",
+            "effective_from": null
+          }
+        ],
+        "answer": {
+          "status": "insufficient",
+          "message": "I couldn't find enough information in the knowledge base to answer that question.",
+          "claims": [],
+          "citations": []
+        },
+        "inactive_docs_in_context": [],
+        "inactive_docs_cited": []
+      },
+      {
+        "case": {
+          "id": "v12",
+          "role": "employee",
+          "expected": "answered",
+          "question": "How many unused annual-leave days can I carry over, and what is the maximum standard nightly hotel rate before tax?",
+          "support": [
+            {
+              "document_id": "annual-leave",
+              "section": "Carryover (HR-014)"
+            },
+            {
+              "document_id": "travel",
+              "section": "Hotel limit"
+            }
+          ],
+          "review_note": "Five unused annual-leave days and $180 per hotel night before tax.",
+          "as_of": "2026-12-31",
+          "inactive_document_ids": [
+            "annual-leave-2024",
+            "annual-leave-2027",
+            "travel-2024",
+            "travel-2027"
+          ]
+        },
+        "mode": "dense",
+        "latency_ms": 876.92,
+        "retrieved": [
+          {
+            "id": "travel:2:1",
+            "document_id": "travel",
+            "section": "Hotel limit",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "annual-leave:2:1",
+            "document_id": "annual-leave",
+            "section": "Carryover (HR-014)",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "annual-leave:3:1",
+            "document_id": "annual-leave",
+            "section": "Requesting leave",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "annual-leave:1:1",
+            "document_id": "annual-leave",
+            "section": "Accrual and eligibility",
+            "effective_from": "2026-01-01"
+          },
+          {
+            "id": "parental-leave:2:1",
+            "document_id": "parental-leave",
+            "section": "Phased return",
+            "effective_from": null
+          }
+        ],
+        "answer": {
+          "status": "answered",
+          "message": null,
+          "claims": [
+            {
+              "text": "Employees may carry up to five unused annual-leave days into the next calendar year.",
+              "source_ids": [
+                "annual-leave:2:1"
+              ]
+            },
+            {
+              "text": "The standard nightly hotel limit is $180 before tax.",
+              "source_ids": [
+                "travel:2:1"
+              ]
+            }
+          ],
+          "citations": [
+            {
+              "id": "annual-leave:2:1",
+              "document_id": "annual-leave",
+              "title": "Annual Leave Policy",
+              "section": "Carryover (HR-014)",
+              "excerpt": "Employees may carry up to five unused annual-leave days into the next calendar year. Carried days expire on March 31. Carryover is automatic, and carried days are used first.",
+              "effective_from": "2026-01-01"
+            },
+            {
+              "id": "travel:2:1",
+              "document_id": "travel",
+              "title": "Business Travel Policy",
+              "section": "Hotel limit",
+              "excerpt": "The standard nightly hotel limit is $180 before tax. Ask your manager for written approval before booking a room above that amount.",
+              "effective_from": "2026-01-01"
+            }
+          ]
+        },
+        "inactive_docs_in_context": [],
+        "inactive_docs_cited": [],
+        "recall_at_5": 1.0,
+        "reciprocal_rank_at_5": 1.0
+      }
+    ]
+  }
+}

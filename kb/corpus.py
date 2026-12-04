@@ -2,6 +2,7 @@ import re
 import tomllib
 from collections.abc import Iterator
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 
 from kb.config import Role
@@ -21,6 +22,8 @@ class Chunk:
     section: str
     audience: Role
     body: str
+    policy_id: str | None = None
+    effective_from: date | None = None
 
     @property
     def embedding_text(self) -> str:
@@ -47,12 +50,17 @@ def read_document(path: Path) -> list[Chunk]:
     document_id = metadata.get("id")
     title = metadata.get("title")
     audience = metadata.get("audience")
+    policy_id = metadata.get("policy_id")
+    effective_from = metadata.get("effective_from")
     if not isinstance(document_id, str) or not DOCUMENT_ID.fullmatch(document_id):
         raise ValueError(f"{path.name}: invalid document id")
     if not isinstance(title, str) or not title.strip() or "\n" in title:
         raise ValueError(f"{path.name}: expected a one-line title")
     if audience not in ("employee", "hr"):
         raise ValueError(f"{path.name}: audience must be employee or hr")
+    if policy_id is not None or effective_from is not None:
+        if not isinstance(policy_id, str) or not DOCUMENT_ID.fullmatch(policy_id) or type(effective_from) is not date:
+            raise ValueError(f"{path.name}: versions require a policy_id and a TOML date for effective_from")
 
     headings = list(HEADING.finditer(body))
     if not headings or body[: headings[0].start()].strip():
@@ -67,7 +75,10 @@ def read_document(path: Path) -> list[Chunk]:
             raise ValueError(f"{path.name}: section headings must be unique and have content")
         seen.add(section)
         chunks.extend(
-            Chunk(f"{document_id}:{position + 1}:{part}", document_id, title, section, audience, excerpt)
+            Chunk(
+                f"{document_id}:{position + 1}:{part}", document_id, title, section,
+                audience, excerpt, policy_id, effective_from,
+            )
             for part, excerpt in enumerate(excerpts, start=1)
         )
     return chunks
@@ -78,11 +89,17 @@ def read_corpus(directory: Path) -> list[Chunk]:
         raise ValueError(f"Corpus directory does not exist: {directory}")
     chunks = []
     seen = set()
+    versions = set()
     for path in sorted(directory.glob("*.md")):
         document = read_document(path)
-        document_id = document[0].document_id
+        first = document[0]
+        document_id = first.document_id
         if document_id in seen:
             raise ValueError(f"{path.name}: duplicate document id {document_id}")
         seen.add(document_id)
+        version = (first.policy_id or document_id, first.effective_from)
+        if version in versions:
+            raise ValueError(f"{path.name}: duplicate effective date for policy {version[0]}")
+        versions.add(version)
         chunks.extend(document)
     return chunks

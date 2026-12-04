@@ -2,6 +2,8 @@
 id = "travel"
 title = "Business Travel Policy"
 audience = "employee"
+policy_id = "travel"
+effective_from = 2026-01-01
 +++
 
 ## Booking flights (TRV-007)

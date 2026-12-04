@@ -1,6 +1,8 @@
 import json
 import sqlite3
 from collections import Counter
+from dataclasses import replace
+from datetime import date
 from pathlib import Path
 
 import httpx
@@ -130,14 +132,17 @@ def test_deepseek_json_contract(monkeypatch, content):
 
 def test_corpus_and_benchmark_labels():
     chunks = read_corpus(Path("data/docs"))
-    documents = {(chunk.audience, chunk.document_id) for chunk in chunks}
-    assert Counter(role for role, _ in documents) == {"employee": 12, "hr": 4}
+    policies = {(chunk.audience, chunk.policy_id or chunk.document_id) for chunk in chunks}
+    assert Counter(role for role, _ in policies) == {"employee": 12, "hr": 4}
+    assert len({chunk.document_id for chunk in chunks}) == 22
     dev = load_cases(Path("data/eval/dev.jsonl"))
     heldout = load_cases(Path("data/eval/heldout.jsonl"))
     assert len(dev) == 10
     assert Counter(case.expected for case in heldout) == {"answered": 18, "insufficient": 6, "restricted": 6}
     assert not {case.question for case in dev} & {case.question for case in heldout}
-    for case in dev + heldout:
+    versions = load_cases(Path("data/eval/versions.jsonl"))
+    assert len(versions) == 12
+    for case in dev + heldout + versions:
         accessible = {(c.document_id, c.section) for c in chunks if c.audience == "employee" or case.role == "hr"}
         assert all((label.document_id, label.section) in accessible for label in case.support), case.id
 
@@ -149,3 +154,65 @@ def test_retrieval_only_metrics_have_no_refusal_score(models_and_index):
     stats = summarize([row])
     assert stats["recall_at_5"] == 0
     assert stats["refusal_rate"] is None and stats["errors"] == 0
+
+
+@pytest.mark.parametrize("mode", ["dense", "hybrid"])
+def test_api_selects_and_cites_policy_effective_on_requested_date(tmp_path, monkeypatch, mode):
+    older = replace(PUBLIC, policy_id="orientation", effective_from=date(2024, 1, 1))
+    newer = replace(older, id="updated:1:1", document_id="updated", body="Orientation starts at 10 a.m.",
+                    effective_from=date(2026, 1, 1))
+    future = replace(newer, id="future:1:1", document_id="future", body="Orientation starts at 11 a.m.",
+                     effective_from=date(2027, 1, 1))
+    models = FakeModels()
+    index = Index(tmp_path / "versions.db")
+    index.replace([older, newer, future], models.embed)
+
+    def answer(question, sources):
+        models.contexts.append(sources)
+        source, = sources
+        return Draft(status="answered", claims=[Claim(text=source.body, source_ids=[source.id])])
+
+    monkeypatch.setattr(models, "answer", answer)
+    client = TestClient(create_app(Settings(index.path, mode, "staff", "people"), Rag(index, models)))
+    auth = ("employee", "staff")
+    question = {"question": "When does orientation start?", "filter_effective": False}
+    for as_of, expected in [("2025-12-31", older), ("2026-01-01", newer), ("2027-01-01", future)]:
+        response = client.post("/ask", json={**question, "as_of": as_of}, auth=auth)
+        citation, = response.json()["citations"]
+        assert citation["document_id"] == expected.document_id
+        assert citation["effective_from"] == expected.effective_from.isoformat()
+        assert models.contexts[-1] == [expected]
+    assert client.post("/ask", json={**question, "as_of": "2023-12-31"}, auth=auth).json()["status"] == "insufficient"
+    assert client.post("/ask", json={**question, "as_of": "invalid"}, auth=auth).status_code == 422
+
+
+def test_employee_cannot_fall_back_to_a_public_version_superseded_by_hr(tmp_path):
+    old = replace(PUBLIC, policy_id="orientation", effective_from=date(2024, 1, 1))
+    private = replace(old, id="hr:1:1", document_id="hr", audience="hr", effective_from=date(2026, 1, 1))
+    index = Index(tmp_path / "visibility.db")
+    index.replace([private, old], FakeModels().embed)
+    assert index.search("orientation", [0, 1], "employee", "hybrid", date(2025, 12, 31)) == [old]
+    assert index.search("orientation", [0, 1], "employee", "hybrid", date(2026, 1, 1)) == []
+    assert index.search("orientation", [0, 1], "hr", "hybrid", date(2026, 1, 1)) == [private]
+
+
+def test_legacy_database_is_readable_and_reuses_vectors_when_rebuilt(models_and_index):
+    models, index = models_and_index
+    with sqlite3.connect(index.path) as connection:
+        connection.execute("DROP TABLE policy_versions")
+        connection.execute("PRAGMA user_version = 0")
+    assert index.search("orientation", [0, 1], "employee", "hybrid") == [PUBLIC]
+    dated = replace(PUBLIC, policy_id="orientation", effective_from=date(2026, 1, 1))
+    assert index.replace([dated, PRIVATE], models.embed) == 0
+    assert index.search("orientation", [0, 1], "employee", "hybrid", date(2026, 1, 1)) == [dated]
+
+
+def test_import_rejects_duplicate_effective_dates(tmp_path):
+    for doc_id in ("first", "second"):
+        (tmp_path / f"{doc_id}.md").write_text(
+            f'+++\nid = "{doc_id}"\ntitle = "Policy"\naudience = "employee"\n'
+            'policy_id = "policy"\neffective_from = 2026-01-01\n+++\n\n## Limit\n\nText\n',
+            encoding="utf-8",
+        )
+    with pytest.raises(ValueError, match="duplicate effective date"):
+        read_corpus(tmp_path)

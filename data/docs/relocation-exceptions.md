@@ -2,6 +2,8 @@
 id = "relocation-exceptions"
 title = "Relocation Exception Review"
 audience = "hr"
+policy_id = "relocation-exceptions"
+effective_from = 2026-01-01
 +++
 
 ## Approval threshold

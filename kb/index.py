@@ -1,7 +1,9 @@
+import json
 import re
 import sqlite3
 from collections.abc import Callable, Sequence
 from contextlib import closing
+from datetime import date
 from hashlib import sha256
 from pathlib import Path
 
@@ -26,12 +28,27 @@ CREATE TABLE IF NOT EXISTS chunks (
     section TEXT NOT NULL, audience TEXT NOT NULL CHECK (audience IN ('employee', 'hr')),
     body TEXT NOT NULL, embedding_key TEXT NOT NULL, embedding BLOB NOT NULL
 );
+CREATE TABLE IF NOT EXISTS policy_versions (
+    document_id TEXT PRIMARY KEY,
+    policy_id TEXT NOT NULL,
+    effective_from TEXT,
+    UNIQUE (policy_id, effective_from)
+);
 CREATE VIRTUAL TABLE IF NOT EXISTS employee_fts USING fts5(
     id UNINDEXED, title, section, body, tokenize = 'porter unicode61'
 );
 CREATE VIRTUAL TABLE IF NOT EXISTS hr_fts USING fts5(
     id UNINDEXED, title, section, body, tokenize = 'porter unicode61'
 );
+"""
+
+ACTIVE_VERSIONS = """
+    SELECT document_id FROM (
+        SELECT document_id, ROW_NUMBER() OVER (
+            PARTITION BY policy_id ORDER BY effective_from DESC
+        ) AS version_rank
+        FROM policy_versions WHERE effective_from IS NULL OR effective_from <= :as_of
+    ) WHERE version_rank = 1
 """
 
 
@@ -88,6 +105,13 @@ class Index:
                 connection.execute("DELETE FROM employee_fts")
                 connection.execute("DELETE FROM hr_fts")
                 connection.execute("DELETE FROM chunks")
+                connection.execute("DELETE FROM policy_versions")
+                versions = {
+                    c.document_id: (c.document_id, c.policy_id or c.document_id,
+                                    c.effective_from.isoformat() if c.effective_from else None)
+                    for c in chunks
+                }
+                connection.executemany("INSERT INTO policy_versions VALUES (?, ?, ?)", versions.values())
                 connection.executemany(
                     "INSERT INTO chunks VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                     ((c.id, c.document_id, c.title, c.section, c.audience, c.body, key, cached[key])
@@ -98,10 +122,12 @@ class Index:
                     "INSERT INTO employee_fts SELECT id, title, section, body FROM chunks WHERE audience = 'employee'"
                 )
                 connection.execute("UPDATE revision SET value = value + 1, embedding_space = ?", (self.embedding_space,))
+                connection.execute("PRAGMA user_version = 1")
         return len(pending)
 
     def search(
-        self, question: str, embedding: Sequence[float], role: Role, mode: SearchMode
+        self, question: str, embedding: Sequence[float], role: Role, mode: SearchMode,
+        as_of: date | None = None, *, filter_effective: bool = True,
     ) -> list[Chunk]:
         query_vector = unit_vector(embedding)
         with closing(self._read()) as connection:
@@ -109,9 +135,23 @@ class Index:
             space = connection.execute("SELECT embedding_space FROM revision").fetchone()[0]
             if space != self.embedding_space:
                 raise sqlite3.OperationalError("The index must be built in the current model mode.")
-            rows = connection.execute(
-                "SELECT * FROM chunks WHERE audience = 'employee' OR ? = 'hr'", (role,)
-            ).fetchall()
+            if connection.execute("PRAGMA user_version").fetchone()[0] == 0:
+                # A pre-versioning index stays readable until the next successful import.
+                rows = connection.execute(
+                    "SELECT *, NULL AS policy_id, NULL AS effective_from "
+                    "FROM chunks WHERE audience = 'employee' OR ? = 'hr'", (role,)
+                ).fetchall()
+            else:
+                # Resolve the active version before applying visibility so an older
+                # public revision cannot resurface after an HR-only revision takes effect.
+                active = f"AND document_id IN ({ACTIVE_VERSIONS})" if filter_effective else ""
+                rows = connection.execute(
+                    f"""SELECT chunks.*, CASE WHEN effective_from IS NOT NULL THEN policy_id END AS policy_id,
+                               effective_from
+                        FROM chunks JOIN policy_versions USING (document_id)
+                        WHERE (audience = 'employee' OR :role = 'hr') {active}""",
+                    {"role": role, "as_of": (as_of or date.today()).isoformat()},
+                ).fetchall()
             if not rows:
                 return []
             vectors = np.stack([np.frombuffer(row["embedding"], dtype="<f4") for row in rows])
@@ -123,15 +163,21 @@ class Index:
             if keywords:
                 table = "hr_fts" if role == "hr" else "employee_fts"
                 lexical = connection.execute(
-                    f"SELECT id FROM {table} WHERE {table} MATCH ? ORDER BY bm25({table}), id LIMIT ?",
-                    (keywords, CANDIDATES),
+                    f"SELECT id FROM {table} WHERE {table} MATCH ? "
+                    f"AND id IN (SELECT value FROM json_each(?)) ORDER BY bm25({table}), id LIMIT ?",
+                    (keywords, json.dumps(ids), CANDIDATES),
                 )
                 ranks = _fuse(ranks, [row["id"] for row in lexical])
             by_id = dict(zip(ids, rows, strict=True))
-            return [
-                Chunk(**{key: by_id[chunk_id][key] for key in Chunk.__dataclass_fields__})
-                for chunk_id in ranks[:CONTEXT_SIZE]
-            ]
+            result = []
+            for chunk_id in ranks[:CONTEXT_SIZE]:
+                row = by_id[chunk_id]
+                effective = row["effective_from"]
+                result.append(Chunk(
+                    row["id"], row["document_id"], row["title"], row["section"], row["audience"], row["body"],
+                    row["policy_id"], date.fromisoformat(effective) if effective else None,
+                ))
+            return result
 
 
 def _fuse(*rankings: list[str]) -> list[str]:

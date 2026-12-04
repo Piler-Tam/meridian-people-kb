@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from datetime import date
 from typing import Literal
 
 from pydantic import BaseModel
@@ -19,6 +20,7 @@ class Citation(BaseModel):
     title: str
     section: str
     excerpt: str
+    effective_from: date | None = None
 
 
 class Answer(BaseModel):
@@ -51,7 +53,7 @@ def verified_answer(draft: Draft | None, retrieved: list[Chunk]) -> Answer:
             chunk = sources[key]
             citations[key] = Citation(
                 id=key, document_id=chunk.document_id, title=chunk.title,
-                section=chunk.section, excerpt=chunk.body,
+                section=chunk.section, excerpt=chunk.body, effective_from=chunk.effective_from,
             )
     return Answer(status="answered", claims=claims, citations=list(citations.values()))
 
@@ -61,12 +63,18 @@ class Rag:
         self.index = index
         self.models = models
 
-    def retrieve(self, question: str, role: Role, mode: SearchMode) -> list[Chunk]:
+    def retrieve(
+        self, question: str, role: Role, mode: SearchMode, as_of: date | None = None,
+        *, filter_effective: bool = True,
+    ) -> list[Chunk]:
         embedding, = self.models.embed([question], query=True)
-        return self.index.search(question, embedding, role, mode)
+        return self.index.search(question, embedding, role, mode, as_of, filter_effective=filter_effective)
 
-    def ask(self, question: str, role: Role, mode: SearchMode) -> Outcome:
-        retrieved = self.retrieve(question, role, mode)
+    def ask(
+        self, question: str, role: Role, mode: SearchMode, as_of: date | None = None,
+        *, filter_effective: bool = True,
+    ) -> Outcome:
+        retrieved = self.retrieve(question, role, mode, as_of, filter_effective=filter_effective)
         draft = self.models.answer(question, retrieved) if retrieved else None
         return Outcome(verified_answer(draft, retrieved), retrieved)
 

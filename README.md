@@ -2,7 +2,7 @@
 
 Meridian People answers questions about a fictional company's HR policies and onboarding. Each answer cites the policy section and shows the verbatim excerpt. The same relocation question produces different results for an employee and an HR reviewer because the server filters the searchable corpus before ranking.
 
-[Watch the 2:48 walkthrough](demo/walkthrough.mp4) · [Retrieval benchmark](results/heldout-retrieval.json) · [DeepSeek answer benchmark](results/heldout-deepseek.json)
+[Watch the original 2:48 walkthrough](demo/walkthrough.mp4) · [Policy-version benchmark](results/policy-versions.json) · [Original DeepSeek benchmark](results/heldout-deepseek.json)
 
 ## Run locally
 
@@ -34,6 +34,18 @@ Open [the local UI](http://127.0.0.1:8501). The default demo credentials are lis
 
 Ask **“What is the approval threshold for a relocation exception?”** as each role. The employee receives the same insufficient-evidence message shown for **“Does Meridian offer pet insurance?”**. The HR account receives the threshold and can expand its source. Ask **“What should I complete before my first day?”** as either role for an onboarding answer with a visible citation.
 
+## Try a policy version conflict
+
+Sign in as `employee` and ask **“How many unused leave days can I carry over, and when do they expire?”**. Change **Policies effective on** and submit the same question again. Expand the citation to check the source date.
+
+| Query date | Carryover rule | Source effective from |
+| --- | --- | --- |
+| 2025-12-31 | Up to eight days, expiring June 30 | 2024-01-01 |
+| 2026-01-01 | Up to five days, expiring March 31 | 2026-01-01 |
+| 2027-01-01 | Up to six days, expiring April 30 | 2027-01-01 |
+
+Business travel and the HR-only relocation threshold have conflicting editions too. Re-run the import after updating from the original demo to index the six added editions.
+
 ## How it works
 
 ```mermaid
@@ -41,17 +53,19 @@ flowchart LR
     MD[Markdown policies] --> Import[Section chunking and BGE embeddings]
     Import --> DB[(SQLite chunks and role-specific FTS5)]
     UI[Streamlit] --> API[FastAPI authenticates demo account]
-    API --> Search[Search authorized chunks]
-    DB --> Search
+    API --> Versions[Select versions effective on the query date]
+    DB --> Versions
+    Versions --> Search[Rank authorized chunks]
     Search --> Draft[DeepSeek JSON answer]
     Draft --> Verify[Validate citation IDs and attach excerpts]
     Verify --> UI
 ```
 
-- The index holds **16 documents and 48 chunks**. The import builds a complete snapshot, reuses embeddings for unchanged text and publishes the vector and FTS changes in one transaction. Removing a Markdown file removes its entries on reimport. New files follow the `id`, `title` and `audience` metadata convention in `data/docs`.
+- The index holds **22 documents and 66 chunks across 16 policies**. The import builds a complete snapshot, reuses embeddings for unchanged text and publishes the versions, vectors and FTS changes in one transaction. Removing a Markdown file removes its entries on reimport.
+- Each dated edition is a full document with a distinct `id`, a shared `policy_id` and a TOML date such as `effective_from = 2026-01-01`. The latest edition effective on the query date is selected before access checks and ranking. If that edition is HR-only, employee searches cannot fall back to a superseded edition. Undated documents remain usable as before.
 - Dense search uses exact cosine ranking with `BAAI/bge-small-en-v1.5`. Hybrid search fuses the top 20 results from each of cosine search and SQLite BM25 with reciprocal rank fusion (`k=60`). The API sends up to five chunks to the answer model. `KB_RETRIEVAL=hybrid` enables that mode for the UI.
 - The API derives the role from the local demo credentials. Employee lexical search uses an index built solely from employee-visible chunks. An answer is accepted only when each claim has a nonempty list of known, retrieved citation IDs. The API fills in source metadata and excerpts from SQLite. Claim support is checked separately during evaluation.
-- `GET /session` verifies credentials and returns the role. `POST /ask` takes `{"question":"..."}` and returns `answered` with claims and citations, or `insufficient` with a common message. Provider or index failures return HTTP 503 with a retry message. This demo uses loopback services and fictional data.
+- `GET /session` verifies credentials and returns the role. `POST /ask` takes `{"question":"...","as_of":"2026-01-01"}` and returns `answered` with claims and citations, or `insufficient` with a common message. Omit `as_of` to use the server's current date. Dated citations include `effective_from`. Provider or index failures return HTTP 503 with a retry message.
 
 ## Evaluate
 
@@ -59,11 +73,28 @@ flowchart LR
 uv run --locked pytest -q
 uv run --locked python -m kb.evaluate --split heldout --retrieval-only --output var/retrieval.json
 uv run --locked python -m kb.evaluate --split heldout --output var/deepseek.json
+uv run --locked python -m kb.evaluate --split versions --output var/policy-versions.json
 ```
 
 For the final command, remove `KB_OFFLINE_DEMO` and configure the DeepSeek key. The JSON report contains the retrieved sections, generated claims, citations, latency and an expected-fact rubric per case. To compare grounding, mark each answered case correct only when all material claims agree with both the rubric and the cited excerpts. Count a substantive answer to a restricted or missing-policy question as an error. `--split dev` runs the 10 development cases. The held-out split contains 18 answerable, six missing-policy and six restricted questions.
 
+### Policy-version results
+
+The 12 dated cases include old, current and future editions, a request before the first edition, an employee request for an HR-only threshold, and a question spanning two policies. Both runs use dense retrieval, the same DeepSeek prompt and the same corpus. The comparison changes only whether retrieval filters by effective date.
+
+| Metric | All versions searchable | Effective-date filter |
+| --- | ---: | ---: |
+| Queries with an inactive edition in the model context | 11/12 | 0/12 |
+| Responses citing an inactive edition | 4/12 | 0/12 |
+| Answerable cases meeting the rubric by manual review | 0/10 | 10/10 |
+| Recall@5 for the labeled edition | 100% | 100% |
+| MRR@5 for the labeled edition | 0.600 | 1.000 |
+
+In `v05`, the unfiltered answer listed three hotel limits ($150, $180 and $220). The filtered answer cited the applicable 2026 edition and returned $180. Both runs refused the two unanswerable cases. The dated fixture is small and deliberately places conflicting editions close together in search results. [Per-case report](results/policy-versions.json)
+
 ### Held-out retrieval results
+
+These figures and the DeepSeek results below are from the original 16-document benchmark. The held-out commands use December 2, 2026, as the query date so the answer labels stay applicable when future editions come into effect.
 
 | Retrieval | Recall@5 | MRR@5 | Median latency | P95 latency |
 | --- | ---: | ---: | ---: | ---: |
