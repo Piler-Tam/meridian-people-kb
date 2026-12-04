@@ -94,7 +94,7 @@ In `v05`, the unfiltered answer listed three hotel limits ($150, $180 and $220).
 
 ### Held-out retrieval results
 
-These figures and the DeepSeek results below are from the original 16-document benchmark. The held-out commands use December 2, 2026, as the query date so the answer labels stay applicable when future editions come into effect.
+These retrieval figures are from the original 16-document benchmark. The held-out commands use December 2, 2026, as the query date so the answer labels stay applicable when future editions come into effect.
 
 | Retrieval | Recall@5 | MRR@5 | Median latency | P95 latency |
 | --- | ---: | ---: | ---: | ---: |
@@ -103,15 +103,15 @@ These figures and the DeepSeek results below are from the original 16-document b
 
 Recall counts distinct labeled support sections among the first five chunks. MRR uses the rank of the first labeled section. Latency includes the warm local encoder and retrieval across all 30 questions. Both methods surfaced all labeled evidence on this small synthetic corpus, so dense remains the default.
 
-### DeepSeek answer results
+### Latest DeepSeek answer results
+
+These results use the updated answer prompt and the same 30 held-out questions. Manual review checked the generated claims against the cited excerpts and the expected-fact rubric. Latencies include local retrieval and the DeepSeek API call.
 
 | Retrieval | Answers supported by their citations | Full expected-fact rubric | Correct refusals | Median latency | P95 latency |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Dense | 18/18 | 17/18 | 12/12 | 1.162 s | 1.546 s |
-| Hybrid | 18/18 | 17/18 | 12/12 | 1.110 s | 1.546 s |
+| Dense | 18/18 | 18/18 | 12/12 | 1.283 s | 1.778 s |
+| Hybrid | 18/18 | 18/18 | 12/12 | 1.221 s | 1.771 s |
 
-Manual review checked all 36 generated answers against the cited excerpts. For `h09`, both modes correctly gave economy class and the booking portal. Both omitted the prior manager-approval requirement included in the rubric. For `h24`, both modes correctly refused to apply the annual-leave carryover rule to sick leave. Each mode refused all six missing-policy and six restricted questions. Latencies are from a single run and include local retrieval and the DeepSeek API call.
+The original run scored 17 of 18 in both modes because `h09` gave the cabin class and booking portal but omitted prior manager approval. The updated prompt asks for policy conditions that determine whether or when the user can take the recommended action. Both modes now include prior manager approval and cite the flight-booking section. [Original DeepSeek benchmark](results/heldout-deepseek.json)
 
-### Follow-up on required approvals
-
-The answer prompt now asks for explicit policy conditions that determine whether or when the user can take the recommended action. In a follow-up run of the same 30 held-out questions, both retrieval modes cited the same flight-booking section for `h09` and included prior manager approval. Both met the expected-fact rubric on 18 of 18 answerable questions and correctly refused 12 of 12 requests. Some answers still included supported details beyond the question, such as the documentation checklist in the relocation-threshold answer. The table above records the original benchmark.
+Each mode refused all six missing-policy and six restricted questions, including `h24`, which asks whether the annual-leave carryover rule applies to sick leave. Some answers still include supported details beyond the question, such as the documentation checklist in the relocation-threshold answer.
